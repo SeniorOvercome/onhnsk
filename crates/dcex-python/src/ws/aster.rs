@@ -1,0 +1,378 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+use std::sync::Arc;
+
+use dcex::ws::aster::{AsterPrivateWebSocket, AsterPublicWebSocket};
+
+use super::*;
+
+#[pyclass(name = "AsterPublicWebSocketClient")]
+struct PythonAsterPublicWebSocketClient {
+    client: Arc<WsCell<AsterPublicWebSocket>>,
+}
+
+#[pyclass(name = "AsterPrivateWebSocketClient")]
+struct PythonAsterPrivateWebSocketClient {
+    client: Arc<WsCell<AsterPrivateWebSocket>>,
+}
+
+#[pymethods]
+impl PythonAsterPublicWebSocketClient {
+    #[new]
+    #[pyo3(signature = (market="futures", timeout=10.0, base_url=None))]
+    fn new(market: &str, timeout: f64, base_url: Option<String>) -> PyResult<Self> {
+        let timeout = websocket_timeout(timeout)?;
+        let market = aster_market(market)?;
+        let client = if let Some(base_url) = base_url {
+            AsterPublicWebSocket::with_url(market, base_url, timeout)
+        } else {
+            AsterPublicWebSocket::new(market, timeout)
+        }
+        .map_err(to_py_runtime_error)?;
+        Ok(Self {
+            client: Arc::new(WsCell::new(client, timeout)),
+        })
+    }
+
+    fn set_product_table(
+        &self,
+        py: Python<'_>,
+        table: PyRef<'_, PythonProductTable>,
+    ) -> PyResult<()> {
+        let mut client = self.client.lock_sync(py)?;
+        client.set_product_table(table.table.clone());
+        Ok(())
+    }
+
+    fn connect<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .connect()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn close<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .close()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe<'py>(&self, py: Python<'py>, streams: Vec<String>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe(streams)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn unsubscribe<'py>(
+        &self,
+        py: Python<'py>,
+        streams: Vec<String>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .unsubscribe(streams)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn list_subscriptions<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .list_subscriptions()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_trades<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_trades(&product_symbol)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_agg_trades<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_agg_trades(&product_symbol)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_orderbook<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_orderbook(&product_symbol)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_book_ticker<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_book_ticker(&product_symbol)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_ticker<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_ticker(&product_symbol)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_klines<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+        interval: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_klines(&product_symbol, &interval)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    #[pyo3(signature = (product_symbol, fast=false))]
+    fn subscribe_mark_price<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+        fast: bool,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_mark_price(&product_symbol, fast)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn recv<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            let body = client
+                .receive(|client| Box::pin(client.recv_bytes()))
+                .await
+                .map_err(to_py_runtime_error)?;
+            Python::attach(|py| Ok(PyBytes::new(py, &body).unbind()))
+        })
+    }
+}
+
+#[pymethods]
+impl PythonAsterPrivateWebSocketClient {
+    #[new]
+    #[pyo3(signature = (
+        signer_address,
+        private_key,
+        user_address=None,
+        market="futures",
+        timeout=10.0,
+        spot_http_base_url=None,
+        futures_http_base_url=None,
+        ws_base_url=None
+    ))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        signer_address: String,
+        private_key: String,
+        user_address: Option<String>,
+        market: &str,
+        timeout: f64,
+        spot_http_base_url: Option<String>,
+        futures_http_base_url: Option<String>,
+        ws_base_url: Option<String>,
+    ) -> PyResult<Self> {
+        let timeout = websocket_timeout(timeout)?;
+        let market = aster_market(market)?;
+        let client = match (spot_http_base_url, futures_http_base_url, ws_base_url) {
+            (None, None, None) => AsterPrivateWebSocket::new(
+                user_address,
+                signer_address,
+                private_key,
+                market,
+                timeout,
+            ),
+            (spot_http_base_url, futures_http_base_url, ws_base_url) => {
+                AsterPrivateWebSocket::with_urls(
+                    user_address,
+                    signer_address,
+                    private_key,
+                    market,
+                    timeout,
+                    spot_http_base_url.unwrap_or_else(|| "https://sapi.asterdex.com".to_string()),
+                    futures_http_base_url
+                        .unwrap_or_else(|| "https://fapi.asterdex.com".to_string()),
+                    ws_base_url.unwrap_or_else(|| match market {
+                        AsterMarket::Futures => "wss://fstream.asterdex.com".to_string(),
+                        AsterMarket::Spot => "wss://sstream.asterdex.com".to_string(),
+                    }),
+                )
+            }
+        }
+        .map_err(to_py_runtime_error)?;
+        Ok(Self {
+            client: Arc::new(WsCell::new(client, timeout)),
+        })
+    }
+
+    fn connect<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .connect()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn connect_with_listen_key<'py>(
+        &self,
+        py: Python<'py>,
+        listen_key: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .connect_with_listen_key(listen_key)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn keep_alive<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .keep_alive()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn close_listen_key<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .close_listen_key()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn close<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .close()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn listen_key(&self, py: Python<'_>) -> PyResult<Option<String>> {
+        let client = self.client.lock_sync(py)?;
+        Ok(client.listen_key().map(ToString::to_string))
+    }
+
+    fn recv<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            let body = client
+                .receive(|client| Box::pin(client.recv_bytes()))
+                .await
+                .map_err(to_py_runtime_error)?;
+            Python::attach(|py| Ok(PyBytes::new(py, &body).unbind()))
+        })
+    }
+}
+
+pub(super) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<PythonAsterPublicWebSocketClient>()?;
+    m.add_class::<PythonAsterPrivateWebSocketClient>()
+}

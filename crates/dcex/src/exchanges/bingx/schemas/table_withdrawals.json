@@ -1,0 +1,38 @@
+[
+  {
+    "name": "get_withdrawal_history",
+    "path": "/openApi/api/v3/capital/withdraw/history",
+    "verb": "GET",
+    "public": false,
+    "fields": [
+      "id",
+      "coin",
+      "withdrawOrderId",
+      "status",
+      "startTime",
+      "endTime",
+      "offset",
+      "limit",
+      "txId",
+      "recvWindow"
+    ],
+    "required": [],
+    "integers": [
+      "status",
+      "startTime",
+      "endTime",
+      "offset",
+      "limit",
+      "recvWindow"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "description": "skips an integer number of withdrawal history records before returning the next page."
+        }
+      }
+    }
+  }
+]

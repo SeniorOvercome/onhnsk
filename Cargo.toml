@@ -1,0 +1,18 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[workspace]
+members = ["crates/dcex", "crates/dcex-python"]
+resolver = "3"
+
+[workspace.package]
+authors = ["pg56714"]
+edition = "2024"
+license = "MIT"
+# The oldest Rust that builds the crates; clippy flags an API newer than this.
+rust-version = "1.95"
+repository = "https://github.com/pg56714/dcex"
+
+# Applies to the Python wheel (and local release builds); crates.io consumers use their own profile.
+# LTO and codegen-units = 1 were measured and left out: thin LTO did not shrink the extension, and
+# a single codegen unit cut it by a fifth but made the build about three times slower.
+[profile.release]
+strip = true

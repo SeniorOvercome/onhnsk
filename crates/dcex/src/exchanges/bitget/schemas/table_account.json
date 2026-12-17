@@ -1,0 +1,409 @@
+[
+  {
+    "name": "get_uta_funding_records",
+    "path": "/api/v3/account/funding-financial-records",
+    "post": false,
+    "public": false,
+    "fields": [
+      "coin",
+      "type",
+      "startTime",
+      "endTime",
+      "limit",
+      "cursor"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": 100,
+    "days": 30
+  },
+  {
+    "name": "get_uta_fee_rate",
+    "path": "/api/v3/account/fee-rate",
+    "post": false,
+    "public": false,
+    "fields": [
+      "symbol",
+      "category",
+      "rpiFlag"
+    ],
+    "required": [
+      "symbol",
+      "category"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "set_uta_collateral_type",
+    "path": "/api/v3/account/set-collateral-type",
+    "post": true,
+    "public": false,
+    "fields": [
+      "collateralType",
+      "collateralCoins",
+      "allowCashPlus"
+    ],
+    "required": [
+      "collateralType"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "collateral_type": {
+          "type": "string",
+          "description": "set_uta_collateral_type/collateral_type: selects collateral currencies, account identifiers, or the collateral enable switch."
+        },
+        "collateral_coins": {
+          "type": "string",
+          "description": "set_uta_collateral_type/collateral_coins: selects collateral currencies, account identifiers, or the collateral enable switch."
+        },
+        "collateralType": {
+          "type": "string",
+          "description": "set_uta_collateral_type/collateralType: selects collateral currencies, account identifiers, or the collateral enable switch."
+        },
+        "collateralCoins": {
+          "type": "string",
+          "description": "set_uta_collateral_type/collateralCoins: selects collateral currencies, account identifiers, or the collateral enable switch."
+        }
+      }
+    }
+  },
+  {
+    "name": "get_uta_settings",
+    "path": "/api/v3/account/settings",
+    "post": false,
+    "public": false,
+    "fields": [],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_delta_info",
+    "path": "/api/v3/account/delta-info",
+    "post": false,
+    "public": false,
+    "fields": [],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_payment_coins",
+    "path": "/api/v3/account/payment-coins",
+    "post": false,
+    "public": false,
+    "fields": [],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_max_open_available",
+    "path": "/api/v3/account/max-open-available",
+    "post": true,
+    "public": false,
+    "fields": [
+      "category",
+      "symbol",
+      "orderType",
+      "side",
+      "price",
+      "size",
+      "autoBorrow",
+      "marginMode"
+    ],
+    "required": [
+      "category",
+      "symbol",
+      "orderType",
+      "side"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "size": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "margin_mode": {
+          "type": "string",
+          "description": "get_uta_max_open_available/margin_mode: crossed or isolated; isolated leaves futures trial funds out of the estimate."
+        },
+        "marginMode": {
+          "type": "string",
+          "description": "get_uta_max_open_available/marginMode: crossed or isolated; isolated leaves futures trial funds out of the estimate."
+        }
+      }
+    }
+  },
+  {
+    "name": "get_uta_eligible_discount_rates",
+    "path": "/api/v3/account/eligible-discount-rate",
+    "post": false,
+    "public": false,
+    "fields": [
+      "coin"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "set_uta_account_mode",
+    "path": "/api/v3/account/adjust-account-mode",
+    "post": true,
+    "public": false,
+    "fields": [
+      "mode",
+      "deltaSwitch",
+      "targetUid"
+    ],
+    "required": [
+      "mode"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "delta_switch": {
+          "type": "string",
+          "description": "set_uta_account_mode/delta_switch: controls an integer or boolean option rather than a transferred balance."
+        },
+        "deltaSwitch": {
+          "type": "string",
+          "description": "set_uta_account_mode/deltaSwitch: controls an integer or boolean option rather than a transferred balance."
+        }
+      }
+    }
+  },
+  {
+    "name": "set_uta_fee_deduction",
+    "path": "/api/v3/account/switch-deduct",
+    "post": true,
+    "public": false,
+    "fields": [
+      "deduct"
+    ],
+    "required": [
+      "deduct"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_fee_deduction",
+    "path": "/api/v3/account/deduct-info",
+    "post": false,
+    "public": false,
+    "fields": [],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "switch_to_classic_account",
+    "path": "/api/v3/account/switch",
+    "post": true,
+    "public": false,
+    "fields": [],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_account_switch_status",
+    "path": "/api/v3/account/switch-status",
+    "post": false,
+    "public": false,
+    "fields": [],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_rate_limit_quota",
+    "path": "/api/v3/user/rate-limit-quota",
+    "post": false,
+    "public": false,
+    "fields": [
+      "category",
+      "uid",
+      "cursor",
+      "limit"
+    ],
+    "required": [
+      "category"
+    ],
+    "arrays": [],
+    "limit": 100,
+    "days": null
+  },
+  {
+    "name": "uta_set_rate_limit_quota",
+    "path": "/api/v3/user/set-rate-limit-quota",
+    "post": true,
+    "public": false,
+    "fields": [
+      "category",
+      "uids",
+      "quota"
+    ],
+    "required": [
+      "category",
+      "uids",
+      "quota"
+    ],
+    "arrays": [
+      "uids"
+    ],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "delete_uta_subaccount",
+    "path": "/api/v3/user/delete-sub",
+    "post": true,
+    "public": false,
+    "fields": [
+      "subUid"
+    ],
+    "required": [
+      "subUid"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "uta_freeze_sub",
+    "path": "/api/v3/user/freeze-sub",
+    "post": true,
+    "public": false,
+    "fields": [
+      "subUid",
+      "operation"
+    ],
+    "required": [
+      "subUid",
+      "operation"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "description": "uta_freeze_sub/operation: selects the requested account operation as an enum string."
+        }
+      }
+    }
+  },
+  {
+    "name": "uta_create_sub_api",
+    "path": "/api/v3/user/create-sub-api",
+    "post": true,
+    "public": false,
+    "fields": [
+      "subUid",
+      "note",
+      "type",
+      "passphrase",
+      "permissions",
+      "ips"
+    ],
+    "required": [
+      "subUid",
+      "note",
+      "type",
+      "passphrase",
+      "permissions",
+      "ips"
+    ],
+    "arrays": [
+      "permissions",
+      "ips"
+    ],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "uta_update_sub_api",
+    "path": "/api/v3/user/update-sub-api",
+    "post": true,
+    "public": false,
+    "fields": [
+      "apiKey",
+      "passphrase",
+      "type",
+      "permissions",
+      "ips"
+    ],
+    "required": [
+      "apiKey",
+      "passphrase"
+    ],
+    "arrays": [
+      "permissions",
+      "ips"
+    ],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "uta_delete_sub_api",
+    "path": "/api/v3/user/delete-sub-api",
+    "post": true,
+    "public": false,
+    "fields": [
+      "apiKey"
+    ],
+    "required": [
+      "apiKey"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_sub_api_list",
+    "path": "/api/v3/user/sub-api-list",
+    "post": false,
+    "public": false,
+    "fields": [
+      "subUid",
+      "limit",
+      "cursor"
+    ],
+    "required": [
+      "subUid"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  }
+]

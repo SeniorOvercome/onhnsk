@@ -1,0 +1,43 @@
+[
+  {
+    "name": "get_uta_eligible_margin_tiers",
+    "path": "/api/v3/account/eligible-margin-tier",
+    "post": false,
+    "public": false,
+    "fields": [
+      "coin"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_classic_margin_currencies",
+    "path": "/api/v2/margin/currencies",
+    "post": false,
+    "public": true,
+    "fields": [],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_margin_long_short",
+    "path": "/api/v3/market/margin-long-short",
+    "post": false,
+    "public": true,
+    "fields": [
+      "symbol",
+      "period",
+      "coin"
+    ],
+    "required": [
+      "symbol"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  }
+]

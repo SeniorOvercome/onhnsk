@@ -1,0 +1,1183 @@
+[
+  {
+    "name": "place_margin_oco",
+    "market": "BinanceMarket::Spot",
+    "symbol_market": "BinanceMarket::Spot",
+    "method": "HttpMethod::Post",
+    "path": "/sapi/v1/margin/order/oco",
+    "public": false,
+    "api_key": false,
+    "allowed": [
+      "symbol",
+      "side",
+      "quantity",
+      "price",
+      "stopPrice",
+      "isIsolated",
+      "listClientOrderId",
+      "limitClientOrderId",
+      "limitIcebergQty",
+      "stopClientOrderId",
+      "stopLimitPrice",
+      "stopIcebergQty",
+      "stopLimitTimeInForce",
+      "newOrderRespType",
+      "sideEffectType",
+      "selfTradePreventionMode",
+      "autoRepayAtCancel",
+      "recvWindow",
+      "product_symbol"
+    ],
+    "fields": [
+      {
+        "key": "symbol",
+        "kind": "s",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "side",
+        "kind": "s",
+        "required": true,
+        "choices": [
+          "BUY",
+          "SELL"
+        ]
+      },
+      {
+        "key": "quantity",
+        "kind": "d",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "price",
+        "kind": "d",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "stopPrice",
+        "kind": "d",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "isIsolated",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "TRUE",
+          "FALSE"
+        ]
+      },
+      {
+        "key": "listClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "limitClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "limitIcebergQty",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "stopClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "stopLimitPrice",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "stopIcebergQty",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "stopLimitTimeInForce",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "GTC",
+          "FOK",
+          "IOC"
+        ]
+      },
+      {
+        "key": "newOrderRespType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "ACK",
+          "RESULT",
+          "FULL"
+        ]
+      },
+      {
+        "key": "sideEffectType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "NO_SIDE_EFFECT",
+          "MARGIN_BUY",
+          "AUTO_REPAY",
+          "AUTO_BORROW_REPAY"
+        ]
+      },
+      {
+        "key": "selfTradePreventionMode",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "EXPIRE_TAKER",
+          "EXPIRE_MAKER",
+          "EXPIRE_BOTH",
+          "NONE"
+        ]
+      },
+      {
+        "key": "autoRepayAtCancel",
+        "kind": "b",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "recvWindow",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      }
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limitIcebergQty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "limit_iceberg_qty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "quantity": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "stopIcebergQty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "stopLimitPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "stopPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "stop_iceberg_qty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "stop_limit_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "stop_price": {
+          "type": "string",
+          "format": "decimal"
+        }
+      }
+    }
+  },
+  {
+    "name": "place_margin_otoco",
+    "market": "BinanceMarket::Spot",
+    "symbol_market": "BinanceMarket::Spot",
+    "method": "HttpMethod::Post",
+    "path": "/sapi/v1/margin/order/otoco",
+    "public": false,
+    "api_key": false,
+    "allowed": [
+      "symbol",
+      "workingType",
+      "workingSide",
+      "workingPrice",
+      "workingQuantity",
+      "pendingSide",
+      "pendingQuantity",
+      "pendingAboveType",
+      "isIsolated",
+      "sideEffectType",
+      "autoRepayAtCancel",
+      "listClientOrderId",
+      "newOrderRespType",
+      "selfTradePreventionMode",
+      "workingClientOrderId",
+      "workingIcebergQty",
+      "workingTimeInForce",
+      "pendingAboveClientOrderId",
+      "pendingAbovePrice",
+      "pendingAboveStopPrice",
+      "pendingAboveTrailingDelta",
+      "pendingAboveIcebergQty",
+      "pendingAboveTimeInForce",
+      "pendingBelowType",
+      "pendingBelowClientOrderId",
+      "pendingBelowPrice",
+      "pendingBelowStopPrice",
+      "pendingBelowTrailingDelta",
+      "pendingBelowIcebergQty",
+      "pendingBelowTimeInForce",
+      "product_symbol"
+    ],
+    "fields": [
+      {
+        "key": "symbol",
+        "kind": "s",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "workingType",
+        "kind": "s",
+        "required": true,
+        "choices": [
+          "LIMIT",
+          "LIMIT_MAKER"
+        ]
+      },
+      {
+        "key": "workingSide",
+        "kind": "s",
+        "required": true,
+        "choices": [
+          "BUY",
+          "SELL"
+        ]
+      },
+      {
+        "key": "workingPrice",
+        "kind": "d",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "workingQuantity",
+        "kind": "d",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "pendingSide",
+        "kind": "s",
+        "required": true,
+        "choices": [
+          "BUY",
+          "SELL"
+        ]
+      },
+      {
+        "key": "pendingQuantity",
+        "kind": "d",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveType",
+        "kind": "s",
+        "required": true,
+        "choices": [
+          "LIMIT_MAKER",
+          "STOP_LOSS",
+          "STOP_LOSS_LIMIT"
+        ]
+      },
+      {
+        "key": "isIsolated",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "TRUE",
+          "FALSE"
+        ]
+      },
+      {
+        "key": "sideEffectType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "NO_SIDE_EFFECT",
+          "MARGIN_BUY",
+          "AUTO_BORROW_REPAY"
+        ]
+      },
+      {
+        "key": "autoRepayAtCancel",
+        "kind": "b",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "listClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "newOrderRespType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "ACK",
+          "RESULT",
+          "FULL"
+        ]
+      },
+      {
+        "key": "selfTradePreventionMode",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "EXPIRE_TAKER",
+          "EXPIRE_MAKER",
+          "EXPIRE_BOTH",
+          "NONE"
+        ]
+      },
+      {
+        "key": "workingClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "workingIcebergQty",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "workingTimeInForce",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "GTC",
+          "IOC",
+          "FOK"
+        ]
+      },
+      {
+        "key": "pendingAboveClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAbovePrice",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveStopPrice",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveTrailingDelta",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveIcebergQty",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveTimeInForce",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "GTC",
+          "IOC",
+          "FOK"
+        ]
+      },
+      {
+        "key": "pendingBelowType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "LIMIT_MAKER",
+          "STOP_LOSS",
+          "STOP_LOSS_LIMIT"
+        ]
+      },
+      {
+        "key": "pendingBelowClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowPrice",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowStopPrice",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowTrailingDelta",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowIcebergQty",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowTimeInForce",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "GTC",
+          "IOC",
+          "FOK"
+        ]
+      }
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pendingAboveIcebergQty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingAbovePrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingAboveStopPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingBelowIcebergQty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingBelowPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingBelowStopPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingQuantity": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_above_iceberg_qty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_above_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_above_stop_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_below_iceberg_qty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_below_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_below_stop_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_quantity": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "workingIcebergQty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "workingPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "workingQuantity": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "working_iceberg_qty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "working_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "working_quantity": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_above_trailing_delta": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_below_trailing_delta": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingAboveTrailingDelta": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingBelowTrailingDelta": {
+          "type": "string",
+          "format": "decimal"
+        }
+      }
+    }
+  },
+  {
+    "name": "place_spot_opoco",
+    "market": "BinanceMarket::Spot",
+    "symbol_market": "BinanceMarket::Spot",
+    "method": "HttpMethod::Post",
+    "path": "/api/v3/orderList/opoco",
+    "public": false,
+    "api_key": false,
+    "allowed": [
+      "symbol",
+      "workingType",
+      "workingSide",
+      "workingPrice",
+      "workingQuantity",
+      "pendingSide",
+      "pendingAboveType",
+      "listClientOrderId",
+      "newOrderRespType",
+      "selfTradePreventionMode",
+      "workingClientOrderId",
+      "workingIcebergQty",
+      "workingTimeInForce",
+      "workingStrategyId",
+      "workingStrategyType",
+      "workingPegPriceType",
+      "workingPegOffsetType",
+      "workingPegOffsetValue",
+      "pendingAboveClientOrderId",
+      "pendingAbovePrice",
+      "pendingAboveStopPrice",
+      "pendingAboveTrailingDelta",
+      "pendingAboveIcebergQty",
+      "pendingAboveTimeInForce",
+      "pendingAboveStrategyId",
+      "pendingAboveStrategyType",
+      "pendingAbovePegPriceType",
+      "pendingAbovePegOffsetType",
+      "pendingAbovePegOffsetValue",
+      "pendingBelowType",
+      "pendingBelowClientOrderId",
+      "pendingBelowPrice",
+      "pendingBelowStopPrice",
+      "pendingBelowTrailingDelta",
+      "pendingBelowIcebergQty",
+      "pendingBelowTimeInForce",
+      "pendingBelowStrategyId",
+      "pendingBelowStrategyType",
+      "pendingBelowPegPriceType",
+      "pendingBelowPegOffsetType",
+      "pendingBelowPegOffsetValue",
+      "recvWindow",
+      "product_symbol",
+      "workingQuoteNotionalLimit"
+    ],
+    "fields": [
+      {
+        "key": "symbol",
+        "kind": "s",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "workingType",
+        "kind": "s",
+        "required": true,
+        "choices": [
+          "LIMIT",
+          "LIMIT_MAKER"
+        ]
+      },
+      {
+        "key": "workingSide",
+        "kind": "s",
+        "required": true,
+        "choices": [
+          "BUY",
+          "SELL"
+        ]
+      },
+      {
+        "key": "workingPrice",
+        "kind": "d",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "workingQuantity",
+        "kind": "d",
+        "required": true,
+        "choices": []
+      },
+      {
+        "key": "pendingSide",
+        "kind": "s",
+        "required": true,
+        "choices": [
+          "BUY",
+          "SELL"
+        ]
+      },
+      {
+        "key": "pendingAboveType",
+        "kind": "s",
+        "required": true,
+        "choices": [
+          "STOP_LOSS_LIMIT",
+          "STOP_LOSS",
+          "LIMIT_MAKER",
+          "TAKE_PROFIT",
+          "TAKE_PROFIT_LIMIT"
+        ]
+      },
+      {
+        "key": "listClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "newOrderRespType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "ACK",
+          "RESULT",
+          "FULL"
+        ]
+      },
+      {
+        "key": "selfTradePreventionMode",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "NONE",
+          "EXPIRE_TAKER",
+          "EXPIRE_MAKER",
+          "EXPIRE_BOTH",
+          "DECREMENT",
+          "TRANSFER"
+        ]
+      },
+      {
+        "key": "workingClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "workingIcebergQty",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "workingTimeInForce",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "GTC",
+          "IOC",
+          "FOK"
+        ]
+      },
+      {
+        "key": "workingStrategyId",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "workingStrategyType",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "workingPegPriceType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "PRIMARY_PEG",
+          "MARKET_PEG"
+        ]
+      },
+      {
+        "key": "workingPegOffsetType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "PRICE_LEVEL"
+        ]
+      },
+      {
+        "key": "workingPegOffsetValue",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAbovePrice",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveStopPrice",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveTrailingDelta",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveIcebergQty",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveTimeInForce",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "GTC",
+          "IOC",
+          "FOK"
+        ]
+      },
+      {
+        "key": "pendingAboveStrategyId",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAboveStrategyType",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingAbovePegPriceType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "PRIMARY_PEG",
+          "MARKET_PEG"
+        ]
+      },
+      {
+        "key": "pendingAbovePegOffsetType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "PRICE_LEVEL"
+        ]
+      },
+      {
+        "key": "pendingAbovePegOffsetValue",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "STOP_LOSS",
+          "STOP_LOSS_LIMIT",
+          "TAKE_PROFIT",
+          "TAKE_PROFIT_LIMIT"
+        ]
+      },
+      {
+        "key": "pendingBelowClientOrderId",
+        "kind": "s",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowPrice",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowStopPrice",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowTrailingDelta",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowIcebergQty",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowTimeInForce",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "GTC",
+          "IOC",
+          "FOK"
+        ]
+      },
+      {
+        "key": "pendingBelowStrategyId",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowStrategyType",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "pendingBelowPegPriceType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "PRIMARY_PEG",
+          "MARKET_PEG"
+        ]
+      },
+      {
+        "key": "pendingBelowPegOffsetType",
+        "kind": "s",
+        "required": false,
+        "choices": [
+          "PRICE_LEVEL"
+        ]
+      },
+      {
+        "key": "pendingBelowPegOffsetValue",
+        "kind": "i",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "recvWindow",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      },
+      {
+        "key": "workingQuoteNotionalLimit",
+        "kind": "d",
+        "required": false,
+        "choices": []
+      }
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pendingAboveIcebergQty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingAbovePegOffsetValue": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingAbovePrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingAboveStopPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingBelowIcebergQty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingBelowPegOffsetValue": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingBelowPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingBelowStopPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_above_iceberg_qty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_above_peg_offset_value": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_above_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_above_stop_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_below_iceberg_qty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_below_peg_offset_value": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_below_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_below_stop_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "recvWindow": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "recv_window": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "workingIcebergQty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "workingPegOffsetValue": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "workingPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "workingQuantity": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "working_iceberg_qty": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "working_peg_offset_value": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "working_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "working_quantity": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_above_trailing_delta": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pending_below_trailing_delta": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingAboveTrailingDelta": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pendingBelowTrailingDelta": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "working_peg_price_type": {
+          "type": "string",
+          "description": "place_spot_opoco/working_peg_price_type: selects the documented mode, unit, or reference used by this operation."
+        },
+        "working_peg_offset_type": {
+          "type": "string",
+          "description": "place_spot_opoco/working_peg_offset_type: selects the documented mode, unit, or reference used by this operation."
+        },
+        "pending_above_peg_price_type": {
+          "type": "string",
+          "description": "place_spot_opoco/pending_above_peg_price_type: selects the documented mode, unit, or reference used by this operation."
+        },
+        "pending_above_peg_offset_type": {
+          "type": "string",
+          "description": "place_spot_opoco/pending_above_peg_offset_type: selects the documented mode, unit, or reference used by this operation."
+        },
+        "pending_below_peg_price_type": {
+          "type": "string",
+          "description": "place_spot_opoco/pending_below_peg_price_type: selects the documented mode, unit, or reference used by this operation."
+        },
+        "pending_below_peg_offset_type": {
+          "type": "string",
+          "description": "place_spot_opoco/pending_below_peg_offset_type: selects the documented mode, unit, or reference used by this operation."
+        },
+        "workingPegPriceType": {
+          "type": "string",
+          "description": "place_spot_opoco/workingPegPriceType: selects the documented mode, unit, or reference used by this operation."
+        },
+        "workingPegOffsetType": {
+          "type": "string",
+          "description": "place_spot_opoco/workingPegOffsetType: selects the documented mode, unit, or reference used by this operation."
+        },
+        "pendingAbovePegPriceType": {
+          "type": "string",
+          "description": "place_spot_opoco/pendingAbovePegPriceType: selects the documented mode, unit, or reference used by this operation."
+        },
+        "pendingAbovePegOffsetType": {
+          "type": "string",
+          "description": "place_spot_opoco/pendingAbovePegOffsetType: selects the documented mode, unit, or reference used by this operation."
+        },
+        "pendingBelowPegPriceType": {
+          "type": "string",
+          "description": "place_spot_opoco/pendingBelowPegPriceType: selects the documented mode, unit, or reference used by this operation."
+        },
+        "pendingBelowPegOffsetType": {
+          "type": "string",
+          "description": "place_spot_opoco/pendingBelowPegOffsetType: selects the documented mode, unit, or reference used by this operation."
+        },
+        "working_strategy_id": {
+          "type": "integer",
+          "description": "For place spot opoco, identifies the strategy of the working leg rather than specifying its price or quantity."
+        },
+        "working_strategy_type": {
+          "type": "integer",
+          "description": "For place spot opoco, selects the strategy category of the working leg rather than specifying its price or quantity."
+        },
+        "pending_above_strategy_id": {
+          "type": "integer",
+          "description": "For place spot opoco, identifies the strategy of the pending above leg rather than specifying its price or quantity."
+        },
+        "pending_above_strategy_type": {
+          "type": "integer",
+          "description": "For place spot opoco, selects the strategy category of the pending above leg rather than specifying its price or quantity."
+        },
+        "pending_below_strategy_id": {
+          "type": "integer",
+          "description": "For place spot opoco, identifies the strategy of the pending below leg rather than specifying its price or quantity."
+        },
+        "pending_below_strategy_type": {
+          "type": "integer",
+          "description": "For place spot opoco, selects the strategy category of the pending below leg rather than specifying its price or quantity."
+        },
+        "workingStrategyId": {
+          "type": "integer",
+          "description": "For place spot opoco, identifies the strategy of the working leg rather than specifying its price or quantity."
+        },
+        "workingStrategyType": {
+          "type": "integer",
+          "description": "For place spot opoco, selects the strategy category of the working leg rather than specifying its price or quantity."
+        },
+        "pendingAboveStrategyId": {
+          "type": "integer",
+          "description": "For place spot opoco, identifies the strategy of the pending above leg rather than specifying its price or quantity."
+        },
+        "pendingAboveStrategyType": {
+          "type": "integer",
+          "description": "For place spot opoco, selects the strategy category of the pending above leg rather than specifying its price or quantity."
+        },
+        "pendingBelowStrategyId": {
+          "type": "integer",
+          "description": "For place spot opoco, identifies the strategy of the pending below leg rather than specifying its price or quantity."
+        },
+        "pendingBelowStrategyType": {
+          "type": "integer",
+          "description": "For place spot opoco, selects the strategy category of the pending below leg rather than specifying its price or quantity."
+        },
+        "workingQuoteNotionalLimit": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "working_quote_notional_limit": {
+          "type": "string",
+          "format": "decimal"
+        }
+      }
+    }
+  }
+]

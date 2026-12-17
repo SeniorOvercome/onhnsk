@@ -1,0 +1,194 @@
+[
+  {
+    "name": "get_uta_max_transferable",
+    "path": "/api/v3/account/max-transferable",
+    "post": false,
+    "public": false,
+    "fields": [
+      "coin"
+    ],
+    "required": [
+      "coin"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "get_uta_transferable_coins",
+    "path": "/api/v3/account/transferable-coins",
+    "post": false,
+    "public": false,
+    "fields": [
+      "fromType",
+      "toType"
+    ],
+    "required": [
+      "fromType",
+      "toType"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "get_uta_position_transfer_history",
+    "path": "/api/v3/account/move-position-history",
+    "post": false,
+    "public": false,
+    "fields": [
+      "category",
+      "symbol",
+      "startTime",
+      "endTime",
+      "cursor",
+      "limit"
+    ],
+    "required": [
+      "category"
+    ],
+    "arrays": [],
+    "limit": 100,
+    "days": 90,
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "transfer_uta_account",
+    "path": "/api/v3/account/transfer",
+    "post": true,
+    "public": false,
+    "fields": [
+      "fromType",
+      "toType",
+      "amount",
+      "coin",
+      "symbol",
+      "allowBorrow",
+      "clientOid"
+    ],
+    "required": [
+      "fromType",
+      "toType",
+      "amount",
+      "coin"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string",
+          "format": "decimal",
+          "x-positive": true
+        }
+      }
+    }
+  },
+  {
+    "name": "transfer_uta_sub_to_master",
+    "path": "/api/v3/account/sub-master-transfer",
+    "post": true,
+    "public": false,
+    "fields": [
+      "fromType",
+      "toType",
+      "amount",
+      "coin",
+      "clientOid"
+    ],
+    "required": [
+      "fromType",
+      "toType",
+      "amount",
+      "coin"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string",
+          "format": "decimal",
+          "x-positive": true
+        }
+      }
+    }
+  },
+  {
+    "name": "transfer_uta_sub_account",
+    "path": "/api/v3/account/sub-transfer",
+    "post": true,
+    "public": false,
+    "fields": [
+      "fromType",
+      "toType",
+      "amount",
+      "coin",
+      "fromUserId",
+      "toUserId",
+      "clientOid",
+      "allowBorrow"
+    ],
+    "required": [
+      "fromType",
+      "toType",
+      "amount",
+      "coin",
+      "fromUserId",
+      "toUserId",
+      "clientOid"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string",
+          "format": "decimal",
+          "x-positive": true
+        }
+      }
+    }
+  },
+  {
+    "name": "get_uta_sub_account_transfer_records",
+    "path": "/api/v3/account/sub-transfer-record",
+    "post": false,
+    "public": false,
+    "fields": [
+      "subUid",
+      "role",
+      "coin",
+      "startTime",
+      "endTime",
+      "clientOid",
+      "limit",
+      "cursor"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": 100,
+    "days": 90,
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  }
+]

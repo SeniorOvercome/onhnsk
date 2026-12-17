@@ -1,0 +1,132 @@
+[
+  {
+    "name": "get_uta_margin_loan_rates",
+    "path": "/api/v3/market/margin-loans",
+    "post": false,
+    "public": true,
+    "fields": [
+      "coin",
+      "level"
+    ],
+    "required": [
+      "coin"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_repayable_coins",
+    "path": "/api/v3/account/repayable-coins",
+    "post": false,
+    "public": false,
+    "fields": [],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "borrow_uta_asset",
+    "path": "/api/v3/account/borrow",
+    "post": true,
+    "public": false,
+    "fields": [
+      "coin",
+      "amount",
+      "clientOid"
+    ],
+    "required": [
+      "coin",
+      "amount"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string",
+          "format": "decimal"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_uta_max_borrowable",
+    "path": "/api/v3/account/max-borrowable",
+    "post": false,
+    "public": false,
+    "fields": [
+      "coin"
+    ],
+    "required": [
+      "coin"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "set_uta_repay_mode",
+    "path": "/api/v3/account/set-repay-mode",
+    "post": true,
+    "public": false,
+    "fields": [
+      "repayMode"
+    ],
+    "required": [
+      "repayMode"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_eligible_loan_info",
+    "path": "/api/v3/account/eligible-loan-info",
+    "post": false,
+    "public": false,
+    "fields": [
+      "coin"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_margin_loan_growth",
+    "path": "/api/v3/market/margin-loan-growth",
+    "post": false,
+    "public": true,
+    "fields": [
+      "symbol",
+      "period",
+      "coin"
+    ],
+    "required": [
+      "symbol"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_margin_isolated_borrow",
+    "path": "/api/v3/market/margin-isolated-borrow",
+    "post": false,
+    "public": true,
+    "fields": [
+      "symbol",
+      "period"
+    ],
+    "required": [
+      "symbol"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "name": "place_spot_oco",
+    "path": "/openApi/spot/v1/oco/order",
+    "verb": "POST",
+    "public": false,
+    "fields": [
+      "product_symbol",
+      "side",
+      "quantity",
+      "limitPrice",
+      "triggerPrice",
+      "orderPrice",
+      "listClientOrderId",
+      "aboveClientOrderId",
+      "belowClientOrderId",
+      "recvWindow"
+    ],
+    "required": [
+      "product_symbol",
+      "side",
+      "quantity",
+      "limitPrice",
+      "triggerPrice",
+      "orderPrice"
+    ],
+    "integers": [
+      "recvWindow"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limitPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "limit_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "orderPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "order_price": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "quantity": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "triggerPrice": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "trigger_price": {
+          "type": "string",
+          "format": "decimal"
+        }
+      }
+    }
+  },
+  {
+    "name": "cancel_spot_oco",
+    "path": "/openApi/spot/v1/oco/cancel",
+    "verb": "POST",
+    "public": false,
+    "fields": [
+      "orderId",
+      "clientOrderId",
+      "recvWindow"
+    ],
+    "required": [],
+    "integers": [
+      "recvWindow"
+    ]
+  },
+  {
+    "name": "get_spot_oco",
+    "path": "/openApi/spot/v1/oco/orderList",
+    "verb": "GET",
+    "public": false,
+    "fields": [
+      "orderId",
+      "clientOrderId",
+      "recvWindow"
+    ],
+    "required": [],
+    "integers": [
+      "recvWindow"
+    ]
+  },
+  {
+    "name": "get_spot_open_oco",
+    "path": "/openApi/spot/v1/oco/openOrderList",
+    "verb": "GET",
+    "public": false,
+    "fields": [
+      "pageIndex",
+      "pageSize",
+      "recvWindow"
+    ],
+    "required": [
+      "pageIndex",
+      "pageSize"
+    ],
+    "integers": [
+      "pageIndex",
+      "pageSize",
+      "recvWindow"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_size": {
+          "type": "integer",
+          "description": "limits the number of spot open oco records per response page; this integer counts records."
+        },
+        "pageSize": {
+          "type": "integer",
+          "description": "limits the number of spot open oco records per response page; this integer counts records."
+        }
+      }
+    }
+  },
+  {
+    "name": "get_spot_oco_history",
+    "path": "/openApi/spot/v1/oco/historyOrderList",
+    "verb": "GET",
+    "public": false,
+    "fields": [
+      "pageIndex",
+      "pageSize",
+      "startTime",
+      "endTime",
+      "recvWindow"
+    ],
+    "required": [
+      "pageIndex",
+      "pageSize"
+    ],
+    "integers": [
+      "pageIndex",
+      "pageSize",
+      "startTime",
+      "endTime",
+      "recvWindow"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_size": {
+          "type": "integer",
+          "description": "limits the number of spot oco history records per response page; this integer counts records."
+        },
+        "pageSize": {
+          "type": "integer",
+          "description": "limits the number of spot oco history records per response page; this integer counts records."
+        }
+      }
+    }
+  }
+]

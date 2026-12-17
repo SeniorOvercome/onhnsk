@@ -1,0 +1,24 @@
+"""Common constants and enumerations used across the library."""
+
+from enum import Enum
+
+
+class Common(str, Enum):
+    """Common exchange identifiers."""
+
+    ARCUS = "arcus"
+    ASTER = "aster"
+    BACKPACK = "backpack"
+    BYBIT = "bybit"
+    OKX = "okx"
+    EXTENDED = "extended"
+    BINANCE = "binance"
+    HYPERLIQUID = "hyperliquid"
+    BINGX = "bingx"
+    BITGET = "bitget"
+    KRAKEN = "kraken"
+    LIGHTER = "lighter"
+    ONDO = "ondo"
+
+    def __str__(self) -> str:
+        return self.value

@@ -1,0 +1,374 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+use std::sync::Arc;
+
+use dcex::ws::bybit::{BybitPrivateWebSocket, BybitPublicWebSocket};
+
+use super::*;
+
+#[pyclass(name = "BybitPublicWebSocketClient")]
+struct PythonBybitPublicWebSocketClient {
+    client: Arc<WsCell<BybitPublicWebSocket>>,
+}
+
+#[pyclass(name = "BybitPrivateWebSocketClient")]
+struct PythonBybitPrivateWebSocketClient {
+    client: Arc<WsCell<BybitPrivateWebSocket>>,
+}
+
+#[pymethods]
+impl PythonBybitPublicWebSocketClient {
+    #[new]
+    #[pyo3(signature = (category, timeout=10.0, base_url=None))]
+    fn new(category: String, timeout: f64, base_url: Option<String>) -> PyResult<Self> {
+        let timeout = websocket_timeout(timeout)?;
+        let client = if let Some(base_url) = base_url {
+            BybitPublicWebSocket::with_url(category, base_url, timeout)
+        } else {
+            BybitPublicWebSocket::new(category, timeout)
+        }
+        .map_err(to_py_runtime_error)?;
+        Ok(Self {
+            client: Arc::new(WsCell::new(client, timeout)),
+        })
+    }
+
+    fn set_product_table(
+        &self,
+        py: Python<'_>,
+        table: PyRef<'_, PythonProductTable>,
+    ) -> PyResult<()> {
+        let mut client = self.client.lock_sync(py)?;
+        client.set_product_table(table.table.clone());
+        Ok(())
+    }
+
+    fn connect<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .connect()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn close<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .close()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe<'py>(&self, py: Python<'py>, topics: Vec<String>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe(topics)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn unsubscribe<'py>(
+        &self,
+        py: Python<'py>,
+        topics: Vec<String>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .unsubscribe(topics)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn ping<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .ping()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_trades<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_trades(&product_symbol)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_ticker<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_ticker(&product_symbol)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    #[pyo3(signature = (product_symbol, depth=1))]
+    fn subscribe_orderbook<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+        depth: u32,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_orderbook(&product_symbol, depth)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_klines<'py>(
+        &self,
+        py: Python<'py>,
+        product_symbol: String,
+        interval: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_klines(&product_symbol, &interval)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn recv<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            let body = client
+                .receive(|client| Box::pin(client.recv_bytes()))
+                .await
+                .map_err(to_py_runtime_error)?;
+            Python::attach(|py| Ok(PyBytes::new(py, &body).unbind()))
+        })
+    }
+}
+
+#[pymethods]
+impl PythonBybitPrivateWebSocketClient {
+    #[new]
+    #[pyo3(signature = (api_key, api_secret, timeout=10.0, base_url=None))]
+    fn new(
+        api_key: String,
+        api_secret: String,
+        timeout: f64,
+        base_url: Option<String>,
+    ) -> PyResult<Self> {
+        let timeout = websocket_timeout(timeout)?;
+        let client = if let Some(base_url) = base_url {
+            BybitPrivateWebSocket::with_url(api_key, api_secret, base_url, timeout)
+        } else {
+            BybitPrivateWebSocket::new(api_key, api_secret, timeout)
+        }
+        .map_err(to_py_runtime_error)?;
+        Ok(Self {
+            client: Arc::new(WsCell::new(client, timeout)),
+        })
+    }
+
+    fn connect<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .connect()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn auth<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .auth()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn close<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .close()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn ping<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .ping()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe<'py>(&self, py: Python<'py>, topics: Vec<String>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe(topics)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn unsubscribe<'py>(
+        &self,
+        py: Python<'py>,
+        topics: Vec<String>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .unsubscribe(topics)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_orders<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_orders()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_executions<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_executions()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_positions<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_positions()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn subscribe_wallet<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .subscribe_wallet()
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn send_trade_order<'py>(
+        &self,
+        py: Python<'py>,
+        op: String,
+        args_json: String,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let args: serde_json::Value = serde_json::from_str(&args_json).map_err(|error| {
+            PyValueError::new_err(format!("invalid Bybit trade args JSON: {error}"))
+        })?;
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            client
+                .lock()
+                .await
+                .send_trade_order(&op, args)
+                .await
+                .map_err(to_py_runtime_error)
+        })
+    }
+
+    fn is_authenticated(&self, py: Python<'_>) -> PyResult<bool> {
+        let client = self.client.lock_sync(py)?;
+        Ok(client.is_authenticated())
+    }
+
+    fn recv<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        future_into_py(py, async move {
+            let body = client
+                .receive(|client| Box::pin(client.recv_bytes()))
+                .await
+                .map_err(to_py_runtime_error)?;
+            Python::attach(|py| Ok(PyBytes::new(py, &body).unbind()))
+        })
+    }
+}
+
+pub(super) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<PythonBybitPublicWebSocketClient>()?;
+    m.add_class::<PythonBybitPrivateWebSocketClient>()
+}

@@ -1,0 +1,174 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+use super::*;
+
+#[pyclass(name = "BybitHttpClient")]
+struct PythonBybitHttpClient {
+    client: BybitClient,
+}
+
+#[pymethods]
+impl PythonBybitHttpClient {
+    #[new]
+    #[pyo3(signature = (
+        api_key=None,
+        api_secret=None,
+        recv_window=5000,
+        sync_server_time=true,
+        timeout=10.0,
+        base_url=None
+    ))]
+    fn new(
+        api_key: Option<String>,
+        api_secret: Option<String>,
+        recv_window: u64,
+        sync_server_time: bool,
+        timeout: f64,
+        base_url: Option<String>,
+    ) -> PyResult<Self> {
+        let timeout = http_timeout(timeout)?;
+        Ok(Self {
+            client: BybitClient::with_base_url(
+                api_key,
+                api_secret,
+                recv_window,
+                sync_server_time,
+                timeout,
+                base_url.unwrap_or_else(|| "https://api.bybit.com".to_string()),
+            )
+            .map_err(to_py_runtime_error)?,
+        })
+    }
+
+    fn set_product_table(&mut self, table: PyRef<'_, PythonProductTable>) {
+        self.client.set_product_table(table.table.clone());
+    }
+
+    #[pyo3(signature = (method, path, params=None, body=None, signed=true))]
+    fn request_raw_json(
+        &self,
+        py: Python<'_>,
+        method: &str,
+        path: String,
+        params: Option<Vec<(String, String)>>,
+        body: Option<Vec<u8>>,
+        signed: bool,
+    ) -> PyResult<PythonJsonResponse> {
+        let client = self.client.clone();
+        let method = http_method(method)?;
+        python_json_http_request(py, move || {
+            client.request_raw_blocking(method, path, params.unwrap_or_default(), body, signed)
+        })
+    }
+
+    #[pyo3(signature = (method, path, params=None, body=None, signed=true))]
+    fn request_raw_json_async<'py>(
+        &self,
+        py: Python<'py>,
+        method: &str,
+        path: String,
+        params: Option<Vec<(String, String)>>,
+        body: Option<Vec<u8>>,
+        signed: bool,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        let method = http_method(method)?;
+        let params = params.unwrap_or_default();
+        python_json_http_request_async(py, async move {
+            client.request_raw(method, path, params, body, signed).await
+        })
+    }
+
+    #[pyo3(signature = (method_name, params=None))]
+    fn public_request_json(
+        &self,
+        py: Python<'_>,
+        method_name: String,
+        params: Option<PythonRequestParams>,
+    ) -> PyResult<PythonJsonResponse> {
+        let client = self.client.clone();
+        python_validated_json_request(py, method_name, params, |method_name, params| async move {
+            client.public_request(&method_name, params).await
+        })
+    }
+
+    #[pyo3(signature = (method_name, params=None))]
+    fn public_request_json_async<'py>(
+        &self,
+        py: Python<'py>,
+        method_name: String,
+        params: Option<PythonRequestParams>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        python_validated_json_request_async(
+            py,
+            method_name,
+            params,
+            |method_name, params| async move { client.public_request(&method_name, params).await },
+        )
+    }
+
+    #[pyo3(signature = (method_name, params=None))]
+    fn private_request_json(
+        &self,
+        py: Python<'_>,
+        method_name: String,
+        params: Option<PythonRequestParams>,
+    ) -> PyResult<PythonJsonResponse> {
+        let client = self.client.clone();
+        python_validated_json_request(py, method_name, params, |method_name, params| async move {
+            client.private_request(&method_name, params).await
+        })
+    }
+
+    #[pyo3(signature = (method_name, params=None))]
+    fn private_request_json_async<'py>(
+        &self,
+        py: Python<'py>,
+        method_name: String,
+        params: Option<PythonRequestParams>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        python_validated_json_request_async(
+            py,
+            method_name,
+            params,
+            |method_name, params| async move { client.private_request(&method_name, params).await },
+        )
+    }
+
+    fn upload_p2p_chat_file(
+        &self,
+        py: Python<'_>,
+        filename: String,
+        content: &[u8],
+    ) -> PyResult<PythonJsonResponse> {
+        let client = self.client.clone();
+        let content = content.to_vec();
+        python_validated_json_request(
+            py,
+            "upload_p2p_chat_file".to_string(),
+            None,
+            |_, _| async move { client.upload_p2p_chat_file(&filename, &content).await },
+        )
+    }
+
+    fn upload_p2p_chat_file_async<'py>(
+        &self,
+        py: Python<'py>,
+        filename: String,
+        content: &[u8],
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        let content = content.to_vec();
+        python_validated_json_request_async(
+            py,
+            "upload_p2p_chat_file".to_string(),
+            None,
+            |_, _| async move { client.upload_p2p_chat_file(&filename, &content).await },
+        )
+    }
+}
+
+pub(super) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<PythonBybitHttpClient>()
+}

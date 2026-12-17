@@ -1,0 +1,1367 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+"""Bitget private trade async HTTP client backed by Rust."""
+
+from typing import Any
+
+from ..._operation_guards import require_confirmation, require_scope
+from ._batch_http import TradeHTTPBatchHTTP
+from ._http_manager import HTTPManager
+from ._transfers_http import TradeHTTPTransfersHTTP
+from ._withdrawals_http import TradeHTTPWithdrawalsHTTP
+
+
+class TradeHTTP(TradeHTTPBatchHTTP, TradeHTTPTransfersHTTP, TradeHTTPWithdrawalsHTTP, HTTPManager):
+    """Async HTTP client for Bitget private trading operations."""
+
+    async def place_uta_order(
+        self,
+        category: str,
+        product_symbol: str,
+        side: str,
+        order_type: str,
+        qty: str,
+        price: str | None = None,
+        time_in_force: str | None = None,
+        pos_side: str | None = None,
+        client_oid: str | None = None,
+        reduce_only: str | None = None,
+        stp_mode: str | None = None,
+        margin_mode: str | None = None,
+        tp_trigger_by: str | None = None,
+        sl_trigger_by: str | None = None,
+        take_profit: str | None = None,
+        stop_loss: str | None = None,
+        tp_order_type: str | None = None,
+        sl_order_type: str | None = None,
+        tp_limit_price: str | None = None,
+        sl_limit_price: str | None = None,
+        *,
+        auto_borrow: str | None = None,
+        px_amend_type: str | None = None,
+        bbo_level: str | None = None,
+        slippage_tolerance: str | None = None,
+        request_time: str | None = None,
+        receive_window: str | None = None,
+        venue: str | None = None,
+        r_token_time_in_force: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        Place a Bitget UTA order.
+
+        px_amend_type (limit orders) takes "yes" or "no"; unsupported fields or values are
+        rejected before sending. Bitget rejects auto_borrow="yes" from 2026-12-24: place
+        auto-borrow orders with category="MARGIN", which always borrows.
+        bbo_level (limit orders only) takes queue1, queue5, counterparty1 or counterparty5;
+        slippage_tolerance (market orders only) is "0.001" to "0.05" with at most three
+        decimals. With request_time (Unix time in milliseconds), Bitget cancels the order if it
+        arrives after request_time + receive_window (10 to 60000 ms); receive_window is
+        rejected without request_time. venue ("internal_market" or "lit_market") routes an
+        rToken order; omit it for the default routing. r_token_time_in_force keeps an rToken
+        limit order for the current session ("gtd", the default) or 90 days ("gtc").
+        """
+        return await self._native_private(
+            "place_uta_order",
+            self._native_params(
+                category=category,
+                product_symbol=product_symbol,
+                side=side,
+                orderType=order_type,
+                qty=qty,
+                price=price,
+                timeInForce=time_in_force,
+                posSide=pos_side,
+                clientOid=client_oid,
+                reduceOnly=reduce_only,
+                stpMode=stp_mode,
+                marginMode=margin_mode,
+                tpTriggerBy=tp_trigger_by,
+                slTriggerBy=sl_trigger_by,
+                takeProfit=take_profit,
+                stopLoss=stop_loss,
+                tpOrderType=tp_order_type,
+                slOrderType=sl_order_type,
+                tpLimitPrice=tp_limit_price,
+                slLimitPrice=sl_limit_price,
+                autoBorrow=auto_borrow,
+                pxAmendType=px_amend_type,
+                bboLevel=bbo_level,
+                slippageTolerance=slippage_tolerance,
+                requestTime=request_time,
+                receiveWindow=receive_window,
+                venue=venue,
+                rTokenTimeInForce=r_token_time_in_force,
+            ),
+        )
+
+    async def place_reality_order(
+        self,
+        product_symbol: str,
+        side: str,
+        order_type: str,
+        qty: str,
+        price: str | None = None,
+        category: str = "SPOT",
+        client_oid: str | None = None,
+    ) -> dict[str, Any]:
+        """Place a Bitget Reality stock order through the dedicated endpoint."""
+        return await self._native_private(
+            "place_reality_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                side=side,
+                orderType=order_type,
+                qty=qty,
+                price=price,
+                category=category,
+                clientOid=client_oid,
+            ),
+        )
+
+    async def cancel_uta_order(
+        self,
+        order_id: str | None = None,
+        client_oid: str | None = None,
+        category: str | None = None,
+    ) -> dict[str, Any]:
+        """Cancel a Bitget UTA order."""
+        return await self._native_private(
+            "cancel_uta_order",
+            self._native_params(orderId=order_id, clientOid=client_oid, category=category),
+        )
+
+    async def cancel_reality_order(
+        self,
+        product_symbol: str,
+        order_id: str | None = None,
+        client_oid: str | None = None,
+        category: str = "SPOT",
+    ) -> dict[str, Any]:
+        """Cancel a Bitget Reality stock order through the dedicated endpoint."""
+        return await self._native_private(
+            "cancel_reality_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=order_id,
+                clientOid=client_oid,
+                category=category,
+            ),
+        )
+
+    async def get_uta_order(
+        self,
+        order_id: str | None = None,
+        client_oid: str | None = None,
+    ) -> dict[str, Any]:
+        """Retrieve one Bitget UTA order."""
+        return await self._native_private(
+            "get_uta_order",
+            self._native_params(orderId=order_id, clientOid=client_oid),
+        )
+
+    async def get_uta_open_orders(
+        self,
+        category: str | None = None,
+        product_symbol: str | None = None,
+        symbol: str | None = None,
+        start_time: int | str | None = None,
+        end_time: int | str | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Retrieve Bitget UTA open orders."""
+        return await self._native_private(
+            "get_uta_open_orders",
+            self._native_params(
+                category=category,
+                product_symbol=product_symbol,
+                symbol=symbol,
+                startTime=start_time,
+                endTime=end_time,
+                limit=limit,
+                cursor=cursor,
+            ),
+        )
+
+    async def get_uta_history_orders(
+        self,
+        category: str,
+        product_symbol: str | None = None,
+        symbol: str | None = None,
+        start_time: int | str | None = None,
+        end_time: int | str | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Retrieve Bitget UTA historical orders."""
+        return await self._native_private(
+            "get_uta_history_orders",
+            self._native_params(
+                category=category,
+                product_symbol=product_symbol,
+                symbol=symbol,
+                startTime=start_time,
+                endTime=end_time,
+                limit=limit,
+                cursor=cursor,
+            ),
+        )
+
+    async def get_uta_fills(
+        self,
+        category: str | None = None,
+        order_id: str | None = None,
+        start_time: int | str | None = None,
+        end_time: int | str | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+        exec_venue: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        Retrieve Bitget UTA fills.
+
+        exec_venue (internal_market or lit_market) filters Reality (rToken) fills by venue.
+        """
+        return await self._native_private(
+            "get_uta_fills",
+            self._native_params(
+                category=category,
+                orderId=order_id,
+                startTime=start_time,
+                endTime=end_time,
+                limit=limit,
+                cursor=cursor,
+                execVenue=exec_venue,
+            ),
+        )
+
+    async def get_uta_positions(
+        self,
+        category: str,
+        product_symbol: str | None = None,
+        symbol: str | None = None,
+        pos_side: str | None = None,
+    ) -> dict[str, Any]:
+        """Retrieve Bitget UTA positions."""
+        return await self._native_private(
+            "get_uta_positions",
+            self._native_params(
+                category=category,
+                product_symbol=product_symbol,
+                symbol=symbol,
+                posSide=pos_side,
+            ),
+        )
+
+    async def place_uta_strategy_order(
+        self, category: str, product_symbol: str, **params: object
+    ) -> dict[str, Any]:
+        """Place a UTA strategy order: tpsl, trigger, oco, trailing_stop, iceberg or twap."""
+        return await self._native_private(
+            "place_uta_strategy_order",
+            self._native_params(category=category, product_symbol=product_symbol, **params),
+        )
+
+    async def modify_uta_strategy_order(
+        self,
+        order_id: str,
+        qty: str,
+        client_oid: str | None = None,
+        **params: object,
+    ) -> dict[str, Any]:
+        """Modify a Bitget UTA strategy order."""
+        return await self._native_private(
+            "modify_uta_strategy_order",
+            self._native_params(qty=qty, orderId=order_id, clientOid=client_oid, **params),
+        )
+
+    async def cancel_uta_strategy_order(
+        self,
+        order_id: str,
+        client_oid: str | None = None,
+    ) -> dict[str, Any]:
+        """Cancel a Bitget UTA strategy order."""
+        return await self._native_private(
+            "cancel_uta_strategy_order",
+            self._native_params(orderId=order_id, clientOid=client_oid),
+        )
+
+    async def get_uta_unfilled_strategy_orders(
+        self,
+        category: str,
+        type: str | None = None,
+    ) -> dict[str, Any]:
+        """Retrieve pending Bitget UTA strategy orders."""
+        return await self._native_private(
+            "get_uta_unfilled_strategy_orders",
+            self._native_params(
+                category=category,
+                type=type,
+            ),
+        )
+
+    async def get_uta_history_strategy_orders(
+        self,
+        category: str,
+        type: str | None = None,
+        start_time: int | str | None = None,
+        end_time: int | str | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Retrieve historical Bitget UTA strategy orders."""
+        return await self._native_private(
+            "get_uta_history_strategy_orders",
+            self._native_params(
+                category=category,
+                type=type,
+                startTime=start_time,
+                endTime=end_time,
+                limit=limit,
+                cursor=cursor,
+            ),
+        )
+
+    async def modify_uta_order(
+        self,
+        product_symbol: str,
+        category: str,
+        *,
+        order_id: str | None = None,
+        client_oid: str | None = None,
+        qty: str | None = None,
+        price: str | None = None,
+        request_id: int | None = None,
+        auto_cancel: str | None = None,
+        tp_trigger_by: str | None = None,
+        sl_trigger_by: str | None = None,
+        take_profit: str | None = None,
+        stop_loss: str | None = None,
+        tp_order_type: str | None = None,
+        sl_order_type: str | None = None,
+        tp_limit_price: str | None = None,
+        sl_limit_price: str | None = None,
+        px_amend_type: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        Call ``POST /api/v3/trade/modify-order``. Symbol and category satisfy the September 30,
+        2026 requirements.
+        """
+        return await self._native_private(
+            "modify_uta_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                category=category,
+                orderId=order_id,
+                clientOid=client_oid,
+                qty=qty,
+                price=price,
+                requestId=request_id,
+                autoCancel=auto_cancel,
+                tpTriggerBy=tp_trigger_by,
+                slTriggerBy=sl_trigger_by,
+                takeProfit=take_profit,
+                stopLoss=stop_loss,
+                tpOrderType=tp_order_type,
+                slOrderType=sl_order_type,
+                tpLimitPrice=tp_limit_price,
+                slLimitPrice=sl_limit_price,
+                pxAmendType=px_amend_type,
+            ),
+        )
+
+    async def cancel_uta_orders_by_symbol(
+        self, category: str, *, product_symbol: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``POST /api/v3/trade/cancel-symbol-order``."""
+        return await self._native_private(
+            "cancel_uta_orders_by_symbol",
+            self._native_params(category=category, product_symbol=product_symbol),
+        )
+
+    async def set_uta_cancel_countdown(self, countdown: str) -> dict[str, Any]:
+        """
+        Call ``POST /api/v3/trade/countdown-cancel-all``. Exchange approval is required;
+        countdown is 0 or 5..60 seconds.
+        """
+        return await self._native_private(
+            "set_uta_cancel_countdown", self._native_params(countdown=countdown)
+        )
+
+    async def close_uta_positions(
+        self,
+        category: str,
+        *,
+        product_symbol: str | None = None,
+        pos_side: str | None = None,
+        all_symbols: bool = False,
+    ) -> dict[str, Any]:
+        """
+        Call ``POST /api/v3/trade/close-positions``.
+
+        Provide a product symbol or all_symbols=True to close all positions in this category.
+        """
+        require_scope(product_symbol, all_symbols)
+        return await self._native_private(
+            "close_uta_positions",
+            self._native_params(
+                all_symbols=all_symbols,
+                category=category,
+                product_symbol=product_symbol,
+                posSide=pos_side,
+            ),
+        )
+
+    async def get_uta_position_history(
+        self,
+        category: str,
+        *,
+        product_symbol: str | None = None,
+        start_time: int | None = None,
+        end_time: int | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/position/history-position``."""
+        return await self._native_private(
+            "get_uta_position_history",
+            self._native_params(
+                category=category,
+                product_symbol=product_symbol,
+                startTime=start_time,
+                endTime=end_time,
+                limit=limit,
+                cursor=cursor,
+            ),
+        )
+
+    async def adjust_uta_position_margin(
+        self, category: str, product_symbol: str, pos_side: str, operation: str, amount: str
+    ) -> dict[str, Any]:
+        """Call ``POST /api/v3/account/set-margin``."""
+        return await self._native_private(
+            "adjust_uta_position_margin",
+            self._native_params(
+                category=category,
+                product_symbol=product_symbol,
+                posSide=pos_side,
+                operation=operation,
+                amount=amount,
+            ),
+        )
+
+    async def get_uta_financial_records(
+        self,
+        category: str,
+        *,
+        coin: str | None = None,
+        type_: str | None = None,
+        start_time: int | None = None,
+        end_time: int | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/financial-records``."""
+        return await self._native_private(
+            "get_uta_financial_records",
+            self._native_params(
+                category=category,
+                coin=coin,
+                type=type_,
+                startTime=start_time,
+                endTime=end_time,
+                limit=limit,
+                cursor=cursor,
+            ),
+        )
+
+    async def get_uta_funding_assets(self, *, coin: str | None = None) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/funding-assets``."""
+        return await self._native_private("get_uta_funding_assets", self._native_params(coin=coin))
+
+    async def get_uta_funding_records(
+        self,
+        *,
+        coin: str | None = None,
+        type_: str | None = None,
+        start_time: int | None = None,
+        end_time: int | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/funding-financial-records``."""
+        return await self._native_private(
+            "get_uta_funding_records",
+            self._native_params(
+                coin=coin,
+                type=type_,
+                startTime=start_time,
+                endTime=end_time,
+                limit=limit,
+                cursor=cursor,
+            ),
+        )
+
+    async def get_uta_fee_rate(
+        self, product_symbol: str, category: str, rpi_flag: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/fee-rate``."""
+        return await self._native_private(
+            "get_uta_fee_rate",
+            self._native_params(product_symbol=product_symbol, category=category, rpiFlag=rpi_flag),
+        )
+
+    async def set_uta_collateral_type(
+        self,
+        collateral_type: str,
+        *,
+        collateral_coins: str | None = None,
+        allow_cashplus: str | None = None,
+    ) -> dict[str, Any]:
+        """Call ``POST /api/v3/account/set-collateral-type``."""
+        return await self._native_private(
+            "set_uta_collateral_type",
+            self._native_params(
+                collateralType=collateral_type,
+                collateralCoins=collateral_coins,
+                allowCashPlus=allow_cashplus,
+            ),
+        )
+
+    async def get_uta_settings(self) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/settings``."""
+        return await self._native_private("get_uta_settings", self._native_params())
+
+    async def get_uta_delta_info(self) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/delta-info``."""
+        return await self._native_private("get_uta_delta_info", self._native_params())
+
+    async def get_uta_repayable_coins(self) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/repayable-coins``."""
+        return await self._native_private("get_uta_repayable_coins", self._native_params())
+
+    async def get_uta_payment_coins(self) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/payment-coins``."""
+        return await self._native_private("get_uta_payment_coins", self._native_params())
+
+    async def borrow_uta_asset(
+        self, coin: str, amount: str, *, client_oid: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``POST /api/v3/account/borrow``."""
+        return await self._native_private(
+            "borrow_uta_asset", self._native_params(coin=coin, amount=amount, clientOid=client_oid)
+        )
+
+    async def get_uta_max_borrowable(self, coin: str) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/max-borrowable``."""
+        return await self._native_private("get_uta_max_borrowable", self._native_params(coin=coin))
+
+    async def get_uta_account_open_interest_limit(
+        self, product_symbol: str, category: str
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/open-interest-limit``."""
+        return await self._native_private(
+            "get_uta_account_open_interest_limit",
+            self._native_params(product_symbol=product_symbol, category=category),
+        )
+
+    async def get_uta_max_open_available(
+        self,
+        category: str,
+        product_symbol: str,
+        order_type: str,
+        side: str,
+        *,
+        price: str | None = None,
+        size: str | None = None,
+        auto_borrow: str | None = None,
+        margin_mode: str | None = None,
+    ) -> dict[str, Any]:
+        """Call ``POST /api/v3/account/max-open-available``; margin_mode is crossed or isolated."""
+        return await self._native_private(
+            "get_uta_max_open_available",
+            self._native_params(
+                category=category,
+                product_symbol=product_symbol,
+                orderType=order_type,
+                side=side,
+                price=price,
+                size=size,
+                autoBorrow=auto_borrow,
+                marginMode=margin_mode,
+            ),
+        )
+
+    async def set_uta_repay_mode(self, repay_mode: str) -> dict[str, Any]:
+        """Call ``POST /api/v3/account/set-repay-mode``."""
+        return await self._native_private(
+            "set_uta_repay_mode", self._native_params(repayMode=repay_mode)
+        )
+
+    async def get_uta_eligible_discount_rates(self, *, coin: str | None = None) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/eligible-discount-rate``."""
+        return await self._native_private(
+            "get_uta_eligible_discount_rates", self._native_params(coin=coin)
+        )
+
+    async def get_uta_eligible_loan_info(self, *, coin: str | None = None) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/eligible-loan-info``."""
+        return await self._native_private(
+            "get_uta_eligible_loan_info", self._native_params(coin=coin)
+        )
+
+    async def get_uta_eligible_margin_tiers(self, *, coin: str | None = None) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/eligible-margin-tier``."""
+        return await self._native_private(
+            "get_uta_eligible_margin_tiers", self._native_params(coin=coin)
+        )
+
+    async def get_uta_eligible_symbols(
+        self, *, product_symbol: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/eligible-symbols``."""
+        return await self._native_private(
+            "get_uta_eligible_symbols", self._native_params(product_symbol=product_symbol)
+        )
+
+    async def get_uta_convert_records(
+        self,
+        *,
+        from_coin: str | None = None,
+        to_coin: str | None = None,
+        start_time: int | None = None,
+        end_time: int | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/convert-records``."""
+        return await self._native_private(
+            "get_uta_convert_records",
+            self._native_params(
+                fromCoin=from_coin,
+                toCoin=to_coin,
+                startTime=start_time,
+                endTime=end_time,
+                limit=limit,
+                cursor=cursor,
+            ),
+        )
+
+    async def set_uta_account_mode(
+        self,
+        mode: str,
+        *,
+        delta_switch: str | None = None,
+        target_uid: str | None = None,
+        confirm: bool = False,
+    ) -> dict[str, Any]:
+        """
+        Call ``POST /api/v3/account/adjust-account-mode``. Uses advanced mode with delta_switch;
+        the deprecated delta mode is not accepted.
+
+        Requires confirm=True. This changes the account margin mode.
+        """
+        require_confirmation(confirm)
+        return await self._native_private(
+            "set_uta_account_mode",
+            self._native_params(
+                confirm=confirm, mode=mode, deltaSwitch=delta_switch, targetUid=target_uid
+            ),
+        )
+
+    async def get_uta_adl_rank(self) -> dict[str, Any]:
+        """Call ``GET /api/v3/position/adlRank``."""
+        return await self._native_private("get_uta_adl_rank", self._native_params())
+
+    async def get_uta_sub_accounts(
+        self, *, limit: int | None = None, cursor: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/user/sub-list``."""
+        return await self._native_private(
+            "get_uta_sub_accounts", self._native_params(limit=limit, cursor=cursor)
+        )
+
+    async def get_uta_sub_account_assets(
+        self, *, sub_uid: str | None = None, cursor: str | None = None, limit: int | None = None
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/sub-unified-assets``."""
+        return await self._native_private(
+            "get_uta_sub_account_assets",
+            self._native_params(subUid=sub_uid, cursor=cursor, limit=limit),
+        )
+
+    async def get_uta_strategy_sub_orders(
+        self, order_id: str, *, limit: int | None = None, cursor: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/trade/strategy-sub-orders``."""
+        return await self._native_private(
+            "get_uta_strategy_sub_orders",
+            self._native_params(orderId=order_id, limit=limit, cursor=cursor),
+        )
+
+    async def get_uta_deposit_records(
+        self,
+        start_time: int,
+        end_time: int,
+        *,
+        coin: str | None = None,
+        order_id: str | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/deposit-records``."""
+        return await self._native_private(
+            "get_uta_deposit_records",
+            self._native_params(
+                coin=coin,
+                orderId=order_id,
+                startTime=start_time,
+                endTime=end_time,
+                limit=limit,
+                cursor=cursor,
+            ),
+        )
+
+    async def set_uta_fee_deduction(self, deduct: str) -> dict[str, Any]:
+        """Call ``POST /api/v3/account/switch-deduct``."""
+        return await self._native_private(
+            "set_uta_fee_deduction", self._native_params(deduct=deduct)
+        )
+
+    async def get_uta_fee_deduction(self) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/deduct-info``."""
+        return await self._native_private("get_uta_fee_deduction", self._native_params())
+
+    async def switch_to_classic_account(self, *, confirm: bool = False) -> dict[str, Any]:
+        """
+        Call ``POST /api/v3/account/switch``.
+
+        Requires confirm=True. Warning: this leaves UTA and switches to a classic account.
+        """
+        require_confirmation(confirm)
+        return await self._native_private(
+            "switch_to_classic_account", self._native_params(confirm=confirm)
+        )
+
+    async def get_account_switch_status(self) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/switch-status``."""
+        return await self._native_private("get_account_switch_status", self._native_params())
+
+    async def set_uta_deposit_account(self, coin: str, account_type: str) -> dict[str, Any]:
+        """Call ``POST /api/v3/account/deposit-account``."""
+        return await self._native_private(
+            "set_uta_deposit_account", self._native_params(coin=coin, accountType=account_type)
+        )
+
+    async def create_uta_sub_account(
+        self, username: str, *, account_mode: str | None = None, note: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``POST /api/v3/user/create-sub``."""
+        return await self._native_private(
+            "create_uta_sub_account",
+            self._native_params(username=username, accountMode=account_mode, note=note),
+        )
+
+    async def get_uta_deposit_address(
+        self, coin: str, *, chain: str | None = None, size: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/deposit-address``."""
+        return await self._native_private(
+            "get_uta_deposit_address", self._native_params(coin=coin, chain=chain, size=size)
+        )
+
+    async def get_uta_sub_deposit_address(
+        self, sub_uid: str, coin: str, *, chain: str | None = None, size: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/sub-deposit-address``."""
+        return await self._native_private(
+            "get_uta_sub_deposit_address",
+            self._native_params(subUid=sub_uid, coin=coin, chain=chain, size=size),
+        )
+
+    async def get_uta_sub_deposit_records(
+        self,
+        sub_uid: str,
+        start_time: int,
+        end_time: int,
+        *,
+        coin: str | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/account/sub-deposit-records``."""
+        return await self._native_private(
+            "get_uta_sub_deposit_records",
+            self._native_params(
+                subUid=sub_uid,
+                startTime=start_time,
+                endTime=end_time,
+                coin=coin,
+                limit=limit,
+                cursor=cursor,
+            ),
+        )
+
+    async def get_uta_rate_limit_quota(
+        self,
+        category: str,
+        *,
+        uid: str | None = None,
+        cursor: str | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/user/rate-limit-quota``."""
+        return await self._native_private(
+            "get_uta_rate_limit_quota",
+            self._native_params(category=category, uid=uid, cursor=cursor, limit=limit),
+        )
+
+    async def uta_set_rate_limit_quota(
+        self, category: str, uids: list[str], quota: str
+    ) -> dict[str, Any]:
+        """Call ``POST /api/v3/user/set-rate-limit-quota``."""
+        return await self._native_private(
+            "uta_set_rate_limit_quota",
+            self._native_params(category=category, uids=uids, quota=quota),
+        )
+
+    async def get_uta_small_assets_history(
+        self,
+        *,
+        order_id: str | None = None,
+        start_time: int | None = None,
+        end_time: int | None = None,
+        limit: int | None = None,
+        cursor: str | None = None,
+        account_type: str | None = None,
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/convert/small-assets-history``; account_type is uta or funding."""
+        return await self._native_private(
+            "get_uta_small_assets_history",
+            self._native_params(
+                orderId=order_id,
+                startTime=start_time,
+                endTime=end_time,
+                limit=limit,
+                cursor=cursor,
+                accountType=account_type,
+            ),
+        )
+
+    async def get_uta_small_assets(self, *, account_type: str | None = None) -> dict[str, Any]:
+        """Call ``GET /api/v3/convert/small-assets``; account_type is uta or funding."""
+        return await self._native_private(
+            "get_uta_small_assets", self._native_params(accountType=account_type)
+        )
+
+    async def convert_uta_small_assets(
+        self, from_coin_list: list[str], *, account_type: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``POST /api/v3/convert/small-assets-trade``; account_type is uta or funding."""
+        return await self._native_private(
+            "convert_uta_small_assets",
+            self._native_params(fromCoinList=from_coin_list, accountType=account_type),
+        )
+
+    async def delete_uta_subaccount(self, sub_uid: str, *, confirm: bool = False) -> dict[str, Any]:
+        """
+        Call ``POST /api/v3/user/delete-sub``.
+
+        Requires confirm=True. This deletes the sub-account.
+        """
+        require_confirmation(confirm)
+        return await self._native_private(
+            "delete_uta_subaccount", self._native_params(confirm=confirm, subUid=sub_uid)
+        )
+
+    async def uta_freeze_sub(self, sub_uid: str, operation: str) -> dict[str, Any]:
+        """Call ``POST /api/v3/user/freeze-sub``."""
+        return await self._native_private(
+            "uta_freeze_sub", self._native_params(subUid=sub_uid, operation=operation)
+        )
+
+    async def uta_create_sub_api(
+        self,
+        sub_uid: str,
+        note: str,
+        type_: str,
+        passphrase: str,
+        permissions: list[str],
+        ips: list[str],
+    ) -> dict[str, Any]:
+        """Call ``POST /api/v3/user/create-sub-api``."""
+        return await self._native_private(
+            "uta_create_sub_api",
+            self._native_params(
+                subUid=sub_uid,
+                note=note,
+                type=type_,
+                passphrase=passphrase,
+                permissions=permissions,
+                ips=ips,
+            ),
+        )
+
+    async def uta_update_sub_api(
+        self,
+        api_key: str,
+        passphrase: str,
+        *,
+        type_: str | None = None,
+        permissions: list[str] | None = None,
+        ips: list[str] | None = None,
+    ) -> dict[str, Any]:
+        """Call ``POST /api/v3/user/update-sub-api``."""
+        return await self._native_private(
+            "uta_update_sub_api",
+            self._native_params(
+                apiKey=api_key, passphrase=passphrase, type=type_, permissions=permissions, ips=ips
+            ),
+        )
+
+    async def uta_delete_sub_api(self, api_key: str) -> dict[str, Any]:
+        """Call ``POST /api/v3/user/delete-sub-api``."""
+        return await self._native_private("uta_delete_sub_api", self._native_params(apiKey=api_key))
+
+    async def get_uta_sub_api_list(
+        self, sub_uid: str, *, limit: int | None = None, cursor: str | None = None
+    ) -> dict[str, Any]:
+        """Call ``GET /api/v3/user/sub-api-list``."""
+        return await self._native_private(
+            "get_uta_sub_api_list", self._native_params(subUid=sub_uid, limit=limit, cursor=cursor)
+        )
+
+    async def move_uta_positions(
+        self,
+        from_uid: str,
+        to_uid: str,
+        category: str,
+        position_list: list[dict[str, Any]],
+        *,
+        confirm: bool = False,
+    ) -> dict[str, Any]:
+        """
+        Move up to 10 cross-margin positions within the same account family.
+
+        Requires a whitelisted master account. Bitget cancels pending orders for
+        the moved symbols in both accounts. Only USDT/USDC futures are supported.
+        Nested symbols use native exchange IDs. Execution uses the mark price.
+
+        Requires confirm=True. This transfers positions and cancels related pending orders.
+        """
+        require_confirmation(confirm)
+        return await self._native_private(
+            "move_uta_positions",
+            self._native_params(
+                confirm=confirm,
+                fromUid=from_uid,
+                toUid=to_uid,
+                category=category,
+                positionList=position_list,
+            ),
+        )
+
+    async def uta_trade_grid_add_investment(
+        self,
+        *,
+        category: str,
+        bot_id: str,
+        coin: str,
+        size: str,
+        funds_source: list[str],
+        adjust_type: str | None = None,
+        reinvest_profit: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        POST /api/v3/trade/grid/add-investment. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#add-investment-amount
+        """
+        return await self._native_private(
+            "uta_trade_grid_add_investment",
+            self._native_params(
+                category=category,
+                botId=bot_id,
+                coin=coin,
+                size=size,
+                fundsSource=funds_source,
+                adjustType=adjust_type,
+                reinvestProfit=reinvest_profit,
+            ),
+        )
+
+    async def get_uta_trade_grid_bot_detail(self, *, bot_id: str) -> dict[str, Any]:
+        """
+        GET /api/v3/trade/grid/bot-detail. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#get-grid-bot-detail
+        """
+        return await self._native_private(
+            "get_uta_trade_grid_bot_detail", self._native_params(botId=bot_id)
+        )
+
+    async def uta_trade_grid_close_bot(self, *, bot_id: str) -> dict[str, Any]:
+        """
+        POST /api/v3/trade/grid/close-bot. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#close-grid-bot
+        """
+        return await self._native_private(
+            "uta_trade_grid_close_bot", self._native_params(botId=bot_id)
+        )
+
+    async def uta_trade_grid_create_bot(
+        self,
+        *,
+        category: str,
+        symbol: str,
+        max_price: str,
+        min_price: str,
+        grid_num: str,
+        grid_order_mode: str,
+        investment_amount: list[dict[str, str]],
+        funds_source: list[str],
+        slippage: str,
+        auto_transfer_profits: str,
+        grid_type: str | None = None,
+        leverage: str | None = None,
+        auto_reserve_margin: str | None = None,
+        reserved_margin: str | None = None,
+        trigger_condition: str | None = None,
+        trigger_params: list[dict[str, str]] | None = None,
+        trigger_price: str | None = None,
+        termination_condition: str | None = None,
+        termination_params: list[dict[str, str]] | None = None,
+        termination_sell: str | None = None,
+        stop_loss: str | None = None,
+        take_profit: str | None = None,
+        trailing_grid: str | None = None,
+        moving_average_gains: str | None = None,
+        stop_upward_price: str | None = None,
+        hodl_mode: str | None = None,
+        market_open: str | None = None,
+        loss_reserve: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        POST /api/v3/trade/grid/create-bot. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#create-grid-bot
+        """
+        return await self._native_private(
+            "uta_trade_grid_create_bot",
+            self._native_params(
+                category=category,
+                symbol=symbol,
+                maxPrice=max_price,
+                minPrice=min_price,
+                gridNum=grid_num,
+                gridOrderMode=grid_order_mode,
+                investmentAmount=investment_amount,
+                fundsSource=funds_source,
+                slippage=slippage,
+                autoTransferProfits=auto_transfer_profits,
+                gridType=grid_type,
+                leverage=leverage,
+                autoReserveMargin=auto_reserve_margin,
+                reservedMargin=reserved_margin,
+                triggerCondition=trigger_condition,
+                triggerParams=trigger_params,
+                triggerPrice=trigger_price,
+                terminationCondition=termination_condition,
+                terminationParams=termination_params,
+                terminationSell=termination_sell,
+                stopLoss=stop_loss,
+                takeProfit=take_profit,
+                trailingGrid=trailing_grid,
+                movingAverageGains=moving_average_gains,
+                stopUpwardPrice=stop_upward_price,
+                hodlMode=hodl_mode,
+                marketOpen=market_open,
+                lossReserve=loss_reserve,
+            ),
+        )
+
+    async def uta_trade_grid_create_neutral_bot(
+        self,
+        *,
+        category: str,
+        symbol: str,
+        max_price: str,
+        min_price: str,
+        grid_num: str,
+        grid_order_mode: str,
+        funds_source: list[str],
+        leverage: str | None = None,
+        investment_amount: list[dict[str, str]] | None = None,
+        trigger_price: str | None = None,
+        stop_loss: str | None = None,
+        take_profit: str | None = None,
+        auto_transfer_profits: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        POST /api/v3/trade/grid/create-neutral-bot. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#create-neutral-grid-bot
+        """
+        return await self._native_private(
+            "uta_trade_grid_create_neutral_bot",
+            self._native_params(
+                category=category,
+                symbol=symbol,
+                maxPrice=max_price,
+                minPrice=min_price,
+                gridNum=grid_num,
+                gridOrderMode=grid_order_mode,
+                fundsSource=funds_source,
+                leverage=leverage,
+                investmentAmount=investment_amount,
+                triggerPrice=trigger_price,
+                stopLoss=stop_loss,
+                takeProfit=take_profit,
+                autoTransferProfits=auto_transfer_profits,
+            ),
+        )
+
+    async def get_uta_trade_grid_list_details(
+        self, *, category: str, bot_id: str
+    ) -> dict[str, Any]:
+        """
+        GET /api/v3/trade/grid/list-details. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#get-grid-bot-order-details
+        """
+        return await self._native_private(
+            "get_uta_trade_grid_list_details", self._native_params(category=category, botId=bot_id)
+        )
+
+    async def uta_trade_grid_modify_bot(
+        self,
+        *,
+        bot_id: str,
+        category: str | None = None,
+        take_profit: str | None = None,
+        stop_loss: str | None = None,
+        termination_condition: str | None = None,
+        termination_params: list[dict[str, str]] | None = None,
+        hodl_mode: str | None = None,
+        auto_transfer_profits: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        POST /api/v3/trade/grid/modify-bot. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#modify-grid-bot-parameters
+        """
+        return await self._native_private(
+            "uta_trade_grid_modify_bot",
+            self._native_params(
+                botId=bot_id,
+                category=category,
+                takeProfit=take_profit,
+                stopLoss=stop_loss,
+                terminationCondition=termination_condition,
+                terminationParams=termination_params,
+                hodlMode=hodl_mode,
+                autoTransferProfits=auto_transfer_profits,
+            ),
+        )
+
+    async def uta_trade_grid_modify_grid_interval(
+        self, *, category: str, bot_id: str, max_price: str, min_price: str, grid_num: str
+    ) -> dict[str, Any]:
+        """
+        POST /api/v3/trade/grid/modify-grid-interval. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#modify-grid-interval-and-grid-number
+        """
+        return await self._native_private(
+            "uta_trade_grid_modify_grid_interval",
+            self._native_params(
+                category=category,
+                botId=bot_id,
+                maxPrice=max_price,
+                minPrice=min_price,
+                gridNum=grid_num,
+            ),
+        )
+
+    async def uta_trade_grid_modify_neutral_bot(
+        self,
+        *,
+        bot_id: str,
+        category: str,
+        take_profit: str | None = None,
+        stop_loss: str | None = None,
+        auto_transfer_profits: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        POST /api/v3/trade/grid/modify-neutral-bot. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#modify-neutral-grid-bot-parameters
+        """
+        return await self._native_private(
+            "uta_trade_grid_modify_neutral_bot",
+            self._native_params(
+                botId=bot_id,
+                category=category,
+                takeProfit=take_profit,
+                stopLoss=stop_loss,
+                autoTransferProfits=auto_transfer_profits,
+            ),
+        )
+
+    async def uta_trade_grid_modify_neutral_grid_interval(
+        self, *, category: str, bot_id: str, max_price: str, min_price: str, grid_num: str
+    ) -> dict[str, Any]:
+        """
+        POST /api/v3/trade/grid/modify-neutral-grid-interval. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#modify-neutral-grid-interval-and-grid-number
+        """
+        return await self._native_private(
+            "uta_trade_grid_modify_neutral_grid_interval",
+            self._native_params(
+                category=category,
+                botId=bot_id,
+                maxPrice=max_price,
+                minPrice=min_price,
+                gridNum=grid_num,
+            ),
+        )
+
+    async def get_uta_trade_grid_neutral_bot_detail(self, *, bot_id: str) -> dict[str, Any]:
+        """
+        GET /api/v3/trade/grid/neutral-bot-detail. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#get-neutral-grid-bot-detail
+        """
+        return await self._native_private(
+            "get_uta_trade_grid_neutral_bot_detail", self._native_params(botId=bot_id)
+        )
+
+    async def get_uta_trade_grid_neutral_list_details(
+        self, *, category: str, bot_id: str
+    ) -> dict[str, Any]:
+        """
+        GET /api/v3/trade/grid/neutral-list-details. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#get-neutral-grid-bot-order-details
+        """
+        return await self._native_private(
+            "get_uta_trade_grid_neutral_list_details",
+            self._native_params(category=category, botId=bot_id),
+        )
+
+    async def uta_trade_grid_validate_neutral(
+        self,
+        *,
+        category: str,
+        symbol: str,
+        max_price: str,
+        min_price: str,
+        grid_num: str,
+        grid_order_mode: str,
+        leverage: str | None = None,
+        investment_amount: list[dict[str, str]] | None = None,
+        trigger_price: str | None = None,
+        stop_loss: str | None = None,
+        take_profit: str | None = None,
+        auto_transfer_profits: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        POST /api/v3/trade/grid/validate-neutral. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#validate-neutral-grid-parameters
+        """
+        return await self._native_private(
+            "uta_trade_grid_validate_neutral",
+            self._native_params(
+                category=category,
+                symbol=symbol,
+                maxPrice=max_price,
+                minPrice=min_price,
+                gridNum=grid_num,
+                gridOrderMode=grid_order_mode,
+                leverage=leverage,
+                investmentAmount=investment_amount,
+                triggerPrice=trigger_price,
+                stopLoss=stop_loss,
+                takeProfit=take_profit,
+                autoTransferProfits=auto_transfer_profits,
+            ),
+        )
+
+    async def uta_trade_grid_validate(
+        self,
+        *,
+        category: str,
+        symbol: str,
+        max_price: str,
+        min_price: str,
+        grid_num: str,
+        grid_order_mode: str,
+        investment_amount: list[dict[str, str]],
+        auto_transfer_profits: str,
+        grid_type: str | None = None,
+        leverage: str | None = None,
+        reserved_margin: str | None = None,
+        trigger_condition: str | None = None,
+        trigger_params: list[dict[str, str]] | None = None,
+        trigger_price: str | None = None,
+        termination_condition: str | None = None,
+        termination_params: list[dict[str, str]] | None = None,
+        stop_loss: str | None = None,
+        take_profit: str | None = None,
+        trailing_grid: str | None = None,
+        moving_average_gains: str | None = None,
+        stop_upward_price: str | None = None,
+        hodl_mode: str | None = None,
+        market_open: str | None = None,
+        loss_reserve: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        POST /api/v3/trade/grid/validate. Native symbols and decimal strings.
+
+        Source: https://www.bitget.com/docs/catalog/trading/grid-trading#validate-grid-parameters
+        """
+        return await self._native_private(
+            "uta_trade_grid_validate",
+            self._native_params(
+                category=category,
+                symbol=symbol,
+                maxPrice=max_price,
+                minPrice=min_price,
+                gridNum=grid_num,
+                gridOrderMode=grid_order_mode,
+                investmentAmount=investment_amount,
+                autoTransferProfits=auto_transfer_profits,
+                gridType=grid_type,
+                leverage=leverage,
+                reservedMargin=reserved_margin,
+                triggerCondition=trigger_condition,
+                triggerParams=trigger_params,
+                triggerPrice=trigger_price,
+                terminationCondition=termination_condition,
+                terminationParams=termination_params,
+                stopLoss=stop_loss,
+                takeProfit=take_profit,
+                trailingGrid=trailing_grid,
+                movingAverageGains=moving_average_gains,
+                stopUpwardPrice=stop_upward_price,
+                hodlMode=hodl_mode,
+                marketOpen=market_open,
+                lossReserve=loss_reserve,
+            ),
+        )
+
+    async def create_uta_agent_sub_account(
+        self, *, username: str, passphrase: str, note: str | None = None
+    ) -> Any:  # noqa: ANN401
+        """
+        Create Agent Sub-account.
+
+        The response includes an API secret. Do not log or persist the secret in plaintext.
+        Source: https://www.bitget.com/docs/catalog/account/sub-accounts#create-agent-sub-account
+        """
+        return await self._native_private(
+            "create_uta_agent_sub_account",
+            self._native_params(username=username, passphrase=passphrase, note=note),
+        )

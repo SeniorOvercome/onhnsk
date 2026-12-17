@@ -1,0 +1,180 @@
+"""Rebuild the bilingual endpoint audit; run from the repository root."""
+
+# ruff: noqa: E501 - bilingual Markdown paragraphs and table templates.
+
+import argparse
+import collections
+import importlib
+import inspect
+import json
+from pathlib import Path
+
+from scripts.build_endpoint_docs import EXCHANGE_ORDER as EXCHANGES
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def build_markdown() -> dict[Path, str]:
+    """Render the two audit documents from the ledger and current methods."""
+    outputs = {}
+    d = json.loads((ROOT / "docs/endpoint-coverage-ledger.json").read_text(encoding="utf-8"))
+    counts = d["counts"]
+    rows = d["rows"]
+    methods = {}
+    for ex in EXCHANGES:
+        names = {}
+        modules = [importlib.import_module(f"dcex.{ex}.client")]
+        if ex == "arcus":
+            modules.append(importlib.import_module("dcex.arcus.spot"))
+        for module in modules:
+            for cls in vars(module).values():
+                if not isinstance(cls, type) or not cls.__module__.startswith(f"dcex.{ex}"):
+                    continue
+                for name in dir(cls):
+                    if name.startswith("_") or name in {"close", "async_init"}:
+                        continue
+                    function = getattr(cls, name)
+                    if not callable(function):
+                        continue
+                    try:
+                        source_file = inspect.getsourcefile(inspect.unwrap(function))
+                        if source_file is None:
+                            continue
+                        file = Path(source_file).relative_to(ROOT)
+                    except (TypeError, ValueError):
+                        continue
+                    if not file.as_posix().startswith(f"dcex/{ex}/"):
+                        continue
+                    doc = (
+                        inspect.getdoc(function) or "See the method signature and endpoint ledger."
+                    )
+                    names[name] = (file.as_posix(), doc.splitlines()[0].rstrip("."))
+        methods[ex] = len(names)
+
+    status_meaning = {
+        "implemented": (
+            "Exact offline HTTP route and public Rust/Python wrappers",
+            "具備精確離線 HTTP 路由證據及 Rust／Python 公開方法",
+        ),
+        "protocol": (
+            "Asynchronous WebSocket protocol support with cited offline evidence; no live certification",
+            "非同步 WebSocket 協定支援，附離線驗證證據；不代表線上認證",
+        ),
+        "superseded": (
+            "Historical or grouped row replaced by explicit current rows",
+            "歷史端點或群組列，已由目前的明確列取代",
+        ),
+        "unavailable": (
+            "Documented but not callable through dcex, or a documentation section with no endpoint",
+            "官方文件有列但無法透過 dcex 使用的操作，或沒有獨立端點的文件章節",
+        ),
+        "unverified": (
+            "Wrapper exists, but part of the official specification is incomplete",
+            "已有包裝，但部分官方規格不完整",
+        ),
+        "blocked": (
+            "Required signing or authorization specification is missing",
+            "缺少必要簽章或授權規格",
+        ),
+        "partial": ("Grouped capability still has a documented gap", "群組能力仍有明確記錄的缺口"),
+        "pending": (
+            "Documented operation awaiting implementation or dedicated verification",
+            "已列入官方清冊，待實作或專屬驗證",
+        ),
+    }
+
+    for zh in [False, True]:
+        suffix = ".zh_tw" if zh else ""
+        nav = (
+            "[English](endpoint-audit.md) | **繁體中文**"
+            if zh
+            else "**English** | [繁體中文](endpoint-audit.zh_tw.md)"
+        )
+        title = "端點覆蓋與驗證" if zh else "Endpoint coverage and verification"
+        intro = (
+            f"核對日期：{d['reviewed']}。原始報表有 3,180 列；目前清冊共 {d['row_count']:,} 列，另保存 13 家交易所的官方文件清冊。"
+            if zh
+            else f"Reviewed: {d['reviewed']}. The original report contained 3,180 rows; the reconciled ledger contains {d['row_count']:,} rows, with official documentation inventories for all 13 exchanges."
+        )
+        scope = (
+            "所有官方端點均納入範圍，包含提款、地址管理、做市商、RFQ、經紀商、推薦與合作夥伴操作。原先 111 個 excluded 列已處理，沒有保留範圍排除；這不代表所有新發現端點均已實作。"
+            if zh
+            else "All documented endpoints are in scope, including withdrawals, address management, market making, RFQ, broker, referral and partner operations. All 111 originally excluded rows have been addressed; there are no scope exclusions. This does not mean every newly discovered endpoint is implemented."
+        )
+        safety = (
+            "API 提款沒有第二次確認，送出即執行。建議交易用 API 金鑰不要開啟提款權限。需要錢包授權的操作保留呼叫端提供的簽章；不臆測未公開的簽章規格。"
+            if zh
+            else "API withdrawals have no second confirmation; they execute on submit. Trading API keys should not have withdrawal permission. Wallet-authorized operations retain caller-provided signatures; undocumented signing rules are not guessed."
+        )
+        text = f"# {title}\n\n{nav}\n\n{intro}\n\n{scope}\n\n{safety}\n\n"
+        text += (
+            "[互動覆蓋表](endpoint-coverage.html) · [逐列證據](endpoint-coverage-ledger.json)\n\n"
+            if zh
+            else "[Interactive coverage table](endpoint-coverage.html) · [Per-row evidence](endpoint-coverage-ledger.json)\n\n"
+        )
+        text += (
+            "## 覆蓋狀態\n\n清冊可能包含歷史列、分組列與重疊操作，不能用列數計算官方端點覆蓋百分比。\n\n| 狀態 | 列數 | 定義 |\n| --- | ---: | --- |\n"
+            if zh
+            else "## Coverage status\n\nHistorical, grouped and overlapping rows prevent converting these counts into an endpoint coverage percentage.\n\n| Status | Rows | Definition |\n| --- | ---: | --- |\n"
+        )
+        for status, meaning in status_meaning.items():
+            text += f"| `{status}` | {counts.get(status, 0):,} | {meaning[int(zh)]} |\n"
+        text += (
+            "\n## 交易所與 Python 方法\n\n方法數包含別名與簽章輔助方法，不是端點數。\n\n| 交易所 | 公開方法 | 已實作列 | 待處理列 |\n| --- | ---: | ---: | ---: |\n"
+            if zh
+            else "\n## Exchanges and Python methods\n\nMethod counts include aliases and signing helpers, not endpoints.\n\n| Exchange | Public methods | Implemented rows | Pending rows |\n| --- | ---: | ---: | ---: |\n"
+        )
+        for ex in EXCHANGES:
+            c = collections.Counter(r["status"] for r in rows if r["exchange"] == ex)
+            text += f"| [{ex}](official-endpoint-inventory/{ex}.json) | {methods[ex]} | {c['implemented']} | {c['pending']} |\n"
+        text += "\n## 驗證與限制\n\n" if zh else "\n## Verification and limits\n\n"
+        verification = d["verification"]
+        text += "<!-- VERIFICATION -->\n"
+        labels = {
+            "rust_passed": ("Rust 通過" if zh else "Rust passed"),
+            "rust_live_ignored": ("Rust 線上測試略過" if zh else "Rust live ignored"),
+            "python_passed": ("Python 通過" if zh else "Python passed"),
+            "python_deselected": ("Python 未選取" if zh else "Python deselected"),
+            "python_skipped": ("Python 略過" if zh else "Python skipped"),
+            "python_xfailed": ("Python 預期失敗" if zh else "Python xfailed"),
+            "outstanding_test_failures": ("未解決測試失敗" if zh else "Outstanding test failures"),
+            "native_extension_rebuilt": ("原生擴充已重建" if zh else "Native extension rebuilt"),
+            "native_profile": ("原生建置模式" if zh else "Native build profile"),
+            "clippy_existing_warnings": ("既有 Clippy 警告" if zh else "Existing Clippy warnings"),
+        }
+        for key, label in labels.items():
+            if key in verification:
+                text += f"- {label}: `{verification[key]}`\n"
+        text += "<!-- /VERIFICATION -->\n\n"
+        text += (
+            "離線測試驗證路由、HTTP 方法、參數、簽章、WebSocket 訊息與回應處理，不能證明真實帳戶權限或交易所線上可用性。沒有送出真實訂單、提款或帳戶管理操作。\n\n- OKX/Bitget SBE 回傳原始位元組，未內建解碼器。\n- Lighter explorer 使用獨立 base URL；歷史匯出不會自動付費。\n- `unverified` 與 `blocked` 的具體缺口及解除條件保留在清冊中。\n"
+            if zh
+            else "Offline tests verify routes, HTTP methods, parameters, signatures, WebSocket messages and response handling. They do not establish live account eligibility or exchange availability. No live orders, withdrawals or account-administration requests were submitted.\n\n- OKX/Bitget SBE returns raw bytes without a built-in decoder.\n- Lighter explorer uses a separate base URL; historical exports never automatically pay a fee.\n- The ledger records the exact gaps and resolution requirements for `unverified` and `blocked` rows.\n"
+        )
+        outputs[ROOT / f"docs/endpoint-audit{suffix}.md"] = text
+    return outputs
+
+
+def main() -> int:
+    """Write only with --write; --check compares without modifying files."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="Regenerate both audit documents")
+    mode.add_argument("--check", action="store_true", help="Fail if generated documents are stale")
+    args = parser.parse_args()
+    stale = []
+    for path, content in build_markdown().items():
+        if args.write:
+            path.write_text(content, encoding="utf-8")
+        elif not path.exists() or path.read_text(encoding="utf-8") != content:
+            stale.append(path.relative_to(ROOT).as_posix())
+    if stale:
+        print("Stale Markdown: " + ", ".join(stale))
+        print("Run python -m scripts.build_endpoint_markdown --write")
+        return 1
+    print("Endpoint Markdown is current.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,49 @@
+[
+  {
+    "name": "get_classic_earn_loan_public_coin_infos",
+    "path": "/api/v2/earn/loan/public/coinInfos",
+    "post": false,
+    "public": true,
+    "fields": [
+      "coin"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_classic_earn_loan_public_hour_interest",
+    "path": "/api/v2/earn/loan/public/hour-interest",
+    "post": false,
+    "public": true,
+    "fields": [
+      "loanCoin",
+      "pledgeCoin",
+      "daily",
+      "pledgeAmount"
+    ],
+    "required": [
+      "loanCoin",
+      "pledgeCoin",
+      "daily",
+      "pledgeAmount"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "pledgeAmount": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "pledge_amount": {
+          "type": "string",
+          "format": "decimal"
+        }
+      }
+    }
+  }
+]

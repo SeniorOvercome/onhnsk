@@ -1,0 +1,48 @@
+[
+  {
+    "name": "get_uta_sub_accounts",
+    "path": "/api/v3/user/sub-list",
+    "post": false,
+    "public": false,
+    "fields": [
+      "limit",
+      "cursor"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": 100,
+    "days": 90
+  },
+  {
+    "name": "get_uta_sub_account_assets",
+    "path": "/api/v3/account/sub-unified-assets",
+    "post": false,
+    "public": false,
+    "fields": [
+      "subUid",
+      "cursor",
+      "limit"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": 50,
+    "days": 90
+  },
+  {
+    "name": "create_uta_sub_account",
+    "path": "/api/v3/user/create-sub",
+    "post": true,
+    "public": false,
+    "fields": [
+      "username",
+      "accountMode",
+      "note"
+    ],
+    "required": [
+      "username"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  }
+]

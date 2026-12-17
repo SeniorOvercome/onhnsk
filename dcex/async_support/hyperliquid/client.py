@@ -1,0 +1,49 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+"""Hyperliquid async client module."""
+# pylint: disable=unused-argument
+
+from typing import Any
+
+from ._account_http import AccountHTTP
+from ._asset_http import AssetHTTP
+from ._generated import GeneratedHTTP
+from ._market_http import MarketHTTP
+
+
+class Client(
+    GeneratedHTTP,
+    AccountHTTP,
+    AssetHTTP,
+    MarketHTTP,
+):
+    """Hyperliquid async client for trading operations."""
+
+    def __init__(
+        self,
+        **args: Any,  # noqa: ANN401
+    ) -> None:
+        """
+        Initialize the Hyperliquid client.
+
+        Args:
+            **args: Additional arguments passed to parent classes.
+        """
+        super().__init__(**args)
+
+    async def __aenter__(self) -> "Client":
+        """Async context manager entry."""
+        await self.async_init()
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: Any | None,  # noqa: ANN401
+    ) -> None:
+        """Async context manager exit."""
+        await self.close()
+
+    async def close(self) -> None:
+        """Release native HTTP resources held by the Rust extension."""
+        self._native_client = None

@@ -1,0 +1,797 @@
+{
+  "arcus/get_invite_codes": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        "0"
+      ]
+    }
+  },
+  "aster/set_futures_multi_assets_mode": {
+    "multiAssetsMargin": {
+      "reason": "multi-assets mode flag",
+      "values": [
+        "false"
+      ]
+    }
+  },
+  "aster/place_futures_chase_order": {
+    "quantityUnit": {
+      "reason": "quantity unit selector",
+      "values": [
+        "BASE"
+      ]
+    }
+  },
+  "aster/modify_futures_chase_order": {
+    "strategyId": {
+      "reason": "strategy identifier",
+      "values": [
+        "12345"
+      ]
+    },
+    "clientStrategyId": {
+      "reason": "client strategy identifier",
+      "values": [
+        "my_chase_1"
+      ]
+    },
+    "quantityUnit": {
+      "reason": "quantity unit selector",
+      "values": [
+        "BASE"
+      ]
+    }
+  },
+  "aster/set_futures_margin_type": {
+    "marginType": {
+      "reason": "margin mode selector",
+      "values": [
+        "ISOLATED"
+      ]
+    }
+  },
+  "aster/place_futures_strategy_order": {
+    "clientStrategyId": {
+      "reason": "client strategy identifier",
+      "values": [
+        "tpsl-1"
+      ]
+    },
+    "strategyType": {
+      "reason": "strategy kind selector",
+      "values": [
+        "OCO"
+      ]
+    },
+    "subOrderList/[]/strategySubId": {
+      "reason": "strategy leg identifier",
+      "values": [
+        1,
+        2
+      ]
+    }
+  },
+  "aster/update_futures_strategy_order": {
+    "strategyId": {
+      "reason": "strategy identifier",
+      "values": [
+        "9"
+      ]
+    },
+    "strategyType": {
+      "reason": "strategy kind selector",
+      "values": [
+        "OCO"
+      ]
+    },
+    "subOrderList/[]/strategySubId": {
+      "reason": "strategy leg identifier",
+      "values": [
+        2
+      ]
+    }
+  },
+  "aster/get_futures_strategy_open_order": {
+    "strategyId": {
+      "reason": "strategy identifier",
+      "values": [
+        "9"
+      ]
+    },
+    "strategyType": {
+      "reason": "strategy kind selector",
+      "values": [
+        "OCO"
+      ]
+    }
+  },
+  "aster/get_futures_strategy_history_order": {
+    "clientStrategyId": {
+      "reason": "client strategy identifier",
+      "values": [
+        "tpsl-1"
+      ]
+    },
+    "strategyType": {
+      "reason": "strategy kind selector",
+      "values": [
+        "OTO"
+      ]
+    }
+  },
+  "bingx/change_margin_type": {
+    "marginType": {
+      "reason": "margin mode selector",
+      "values": [
+        "CROSSED"
+      ]
+    }
+  },
+  "bingx/get_spot_oco_history": {
+    "pageSize": {
+      "reason": "record count per page",
+      "values": [
+        "20"
+      ]
+    }
+  },
+  "bingx/get_spot_open_oco": {
+    "pageSize": {
+      "reason": "record count per page",
+      "values": [
+        "20"
+      ]
+    }
+  },
+  "bingx/get_spot_order_history": {
+    "pageSize": {
+      "reason": "record count per page",
+      "values": [
+        "100"
+      ]
+    }
+  },
+  "bingx/get_subaccount_all_account_balance": {
+    "pageSize": {
+      "reason": "record count per page",
+      "values": [
+        "10"
+      ]
+    }
+  },
+  "bingx/get_swap_margin_history": {
+    "pageSize": {
+      "reason": "record count per page",
+      "values": [
+        "20"
+      ]
+    }
+  },
+  "bingx/get_swap_twap_order_history": {
+    "pageSize": {
+      "reason": "record count per page",
+      "values": [
+        "20"
+      ]
+    }
+  },
+  "bingx/place_swap_twap_order": {
+    "priceType": {
+      "reason": "pricing mode selector",
+      "values": [
+        "constant"
+      ]
+    }
+  },
+  "bingx/set_coin_swap_margin_type": {
+    "marginType": {
+      "reason": "margin mode selector",
+      "values": [
+        "ISOLATED"
+      ]
+    }
+  },
+  "bitget/adjust_uta_position_margin": {
+    "operation": {
+      "reason": "operation kind selector",
+      "values": [
+        "add"
+      ]
+    }
+  },
+  "bitget/get_uta_pre_set_leverage": {
+    "marginMode": {
+      "reason": "margin mode selector",
+      "values": [
+        "crossed"
+      ]
+    }
+  },
+  "bitget/set_uta_collateral_type": {
+    "collateralType": {
+      "reason": "collateral asset selection mode",
+      "values": [
+        "all"
+      ]
+    }
+  },
+  "bitget/uta_freeze_sub": {
+    "operation": {
+      "reason": "operation kind selector",
+      "values": [
+        "freeze"
+      ]
+    }
+  },
+  "bybit/get_crypto_loan_borrowable_collateralisable_number": {
+    "collateralCurrency": {
+      "reason": "collateral currency identifier",
+      "values": [
+        "USDT"
+      ]
+    }
+  },
+  "bybit/crypto_loan_fixed_repay_collateral": {
+    "collateralCoin": {
+      "reason": "collateral currency identifier",
+      "values": [
+        "USDT"
+      ]
+    }
+  },
+  "bybit/crypto_loan_flexible_repay_collateral": {
+    "collateralCoin": {
+      "reason": "collateral currency identifier",
+      "values": [
+        "USDT"
+      ]
+    }
+  },
+  "bybit/set_api_rate_limits": {
+    "list/[]/rate": {
+      "reason": "API request rate limit in requests per second",
+      "values": [
+        10
+      ]
+    }
+  },
+  "bybit/set_delta_mode": {
+    "deltaEnable": {
+      "reason": "delta mode flag",
+      "values": [
+        "1"
+      ]
+    }
+  },
+  "bybit/set_collateral_coin": {
+    "collateralSwitch": {
+      "reason": "collateral eligibility switch",
+      "values": [
+        "ON"
+      ]
+    }
+  },
+  "bybit/batch_set_collateral_coins": {
+    "request/[]/collateralSwitch": {
+      "reason": "collateral eligibility switch",
+      "values": [
+        "ON"
+      ]
+    }
+  },
+  "bybit/set_spot_margin_mode": {
+    "spotMarginMode": {
+      "reason": "spot margin mode selector",
+      "values": [
+        "1"
+      ]
+    }
+  },
+  "bybit/create_strategy": {
+    "strategyType": {
+      "reason": "strategy kind selector",
+      "values": [
+        "twap"
+      ]
+    },
+    "duration": {
+      "reason": "strategy scheduling duration",
+      "values": [
+        600
+      ]
+    }
+  },
+  "bybit/stop_strategy": {
+    "strategyId": {
+      "reason": "strategy identifier",
+      "values": [
+        "s1"
+      ]
+    }
+  },
+  "bybit/get_strategy_list": {
+    "pageSize": {
+      "reason": "record count per page",
+      "values": [
+        "50"
+      ]
+    }
+  },
+  "bybit/get_strategy_orders": {
+    "strategyId": {
+      "reason": "strategy identifier",
+      "values": [
+        "s1"
+      ]
+    }
+  },
+  "bybit/set_auto_add_margin": {
+    "autoAddMargin": {
+      "reason": "automatic margin flag",
+      "values": [
+        1
+      ]
+    }
+  },
+  "bybit/set_margin_mode": {
+    "setMarginMode": {
+      "reason": "account margin mode selector",
+      "values": [
+        "REGULAR_MARGIN"
+      ]
+    }
+  },
+  "extended/create_withdrawal_signed": {
+    "settlement/collateralId": {
+      "reason": "collateral asset identifier",
+      "values": [
+        "0x456"
+      ]
+    }
+  },
+  "extended/get_account_pnl_percentage_history": {
+    "priceMarket": {
+      "reason": "valuation market identifier",
+      "values": [
+        "ETH-USD"
+      ]
+    }
+  },
+  "extended/get_cumulative_account_pnl_percentage_history": {
+    "priceMarket": {
+      "reason": "valuation market identifier",
+      "values": [
+        "ETH-USD"
+      ]
+    }
+  },
+  "extended/get_assets": {
+    "collateral": {
+      "reason": "asset collateral eligibility filter",
+      "values": [
+        "false"
+      ]
+    }
+  },
+  "extended/submit_internal_transfer": {
+    "settlement/expirationTimestamp": {
+      "reason": "signed transfer expiry timestamp",
+      "values": [
+        478932
+      ]
+    }
+  },
+  "extended/place_order": {
+    "settlement/collateralPosition": {
+      "reason": "settlement collateral position identifier",
+      "values": [
+        "4"
+      ]
+    }
+  },
+  "extended/place_rfq_order": {
+    "settlement/collateralPosition": {
+      "reason": "settlement collateral position identifier",
+      "values": [
+        "4"
+      ]
+    }
+  },
+  "hyperliquid/borrow_lend_signed": {
+    "action/operation": {
+      "reason": "operation kind selector",
+      "values": [
+        "supply"
+      ]
+    }
+  },
+  "kraken/allocate_earn_funds": {
+    "strategy_id": {
+      "reason": "strategy identifier",
+      "values": [
+        "strategy"
+      ]
+    }
+  },
+  "kraken/calculate_funding_fees": {
+    "fee_included": {
+      "reason": "fee inclusion flag",
+      "values": [
+        "true"
+      ]
+    },
+    "withdrawal_fee_token": {
+      "reason": "server-issued fee quote token",
+      "values": [
+        "fee-token"
+      ]
+    }
+  },
+  "kraken/deallocate_earn_funds": {
+    "strategy_id": {
+      "reason": "strategy identifier",
+      "values": [
+        "strategy"
+      ]
+    }
+  },
+  "kraken/get_earn_allocation_status": {
+    "strategy_id": {
+      "reason": "strategy identifier",
+      "values": [
+        "strategy"
+      ]
+    }
+  },
+  "kraken/get_earn_deallocation_status": {
+    "strategy_id": {
+      "reason": "strategy identifier",
+      "values": [
+        "strategy"
+      ]
+    }
+  },
+  "kraken/set_futures_self_trade_strategy": {
+    "strategy": {
+      "reason": "self-trade strategy selector",
+      "values": [
+        "CANCEL_MAKER_SELF"
+      ]
+    }
+  },
+  "lighter/get_pnl_leaderboard": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        "0"
+      ]
+    }
+  },
+  "lighter/get_explorer_account_logs": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        "1"
+      ]
+    }
+  },
+  "lighter/submit_lit_lease": {
+    "duration_days": {
+      "reason": "lease duration in days",
+      "values": [
+        "30"
+      ]
+    }
+  },
+  "lighter/get_transaction": {
+    "value": {
+      "reason": "account or transaction lookup identifier",
+      "values": [
+        "abc"
+      ]
+    }
+  },
+  "lighter/update_account_asset_config": {
+    "tx_info/AssetMarginMode": {
+      "reason": "asset margin mode selector",
+      "values": [
+        1
+      ]
+    }
+  },
+  "lighter/get_account": {
+    "value": {
+      "reason": "account or transaction lookup identifier",
+      "values": [
+        "12"
+      ]
+    }
+  },
+  "lighter/get_account_metadata": {
+    "value": {
+      "reason": "account or transaction lookup identifier",
+      "values": [
+        "12"
+      ]
+    }
+  },
+  "lighter/get_pnl": {
+    "value": {
+      "reason": "account or transaction lookup identifier",
+      "values": [
+        "12"
+      ]
+    }
+  },
+  "lighter/send_tx": {
+    "price_protection": {
+      "reason": "price-protection flag",
+      "values": [
+        "false"
+      ]
+    }
+  },
+  "lighter/update_leverage": {
+    "tx_info/MarginMode": {
+      "reason": "margin mode selector",
+      "values": [
+        0
+      ]
+    }
+  },
+  "lighter/get_up_down_candles": {
+    "duration": {
+      "reason": "up/down series window label",
+      "values": [
+        "5m"
+      ]
+    }
+  },
+  "okx/trading_bot_dca_create": {
+    "triggerParams/[]/triggerAction": {
+      "reason": "bot trigger action selector",
+      "values": [
+        "1"
+      ]
+    },
+    "triggerParams/[]/triggerStrategy": {
+      "reason": "bot trigger strategy selector",
+      "values": [
+        "1"
+      ]
+    }
+  },
+  "okx/trading_bot_recurring_order_algo": {
+    "investmentCcy": {
+      "reason": "investment currency identifier",
+      "values": [
+        "USDT"
+      ]
+    }
+  },
+  "okx/set_fee_type": {
+    "feeType": {
+      "reason": "fee mode selector",
+      "values": [
+        "1"
+      ]
+    }
+  },
+  "okx/get_collateral_assets": {
+    "collateralEnabled": {
+      "reason": "collateral eligibility flag",
+      "values": [
+        "false"
+      ]
+    }
+  },
+  "okx/estimate_convert_quote": {
+    "rfqSzCcy": {
+      "reason": "RFQ quantity currency identifier",
+      "values": [
+        "BTC"
+      ]
+    }
+  },
+  "okx/execute_convert_trade": {
+    "szCcy": {
+      "reason": "quantity currency identifier",
+      "values": [
+        "BTC"
+      ]
+    }
+  },
+  "okx/adjust_flexible_loan_collateral": {
+    "collateralCcy": {
+      "reason": "collateral currency identifier",
+      "values": [
+        "BTC"
+      ]
+    }
+  },
+  "okx/request_dual_investment_quote": {
+    "notionalCcy": {
+      "reason": "notional currency identifier",
+      "values": [
+        "USDT"
+      ]
+    }
+  },
+  "okx/get_glp_c_instruments": {
+    "pageSize": {
+      "reason": "record count per page",
+      "values": [
+        "50"
+      ]
+    }
+  },
+  "kraken/add_spot_strategy": {
+    "strategy_type": {
+      "reason": "strategy kind selector",
+      "values": [
+        "twap"
+      ]
+    }
+  },
+  "kraken/cancel_spot_strategy": {
+    "strategy_id": {
+      "reason": "strategy identifier",
+      "values": [
+        "ASMBA64-R23M2-J7JRJV"
+      ]
+    }
+  },
+  "kraken/get_spot_open_strategies": {
+    "strategy_type": {
+      "reason": "strategy kind selector",
+      "values": [
+        "twap"
+      ]
+    }
+  },
+  "kraken/query_spot_strategies": {
+    "strategy_ids": {
+      "reason": "comma-separated strategy identifiers",
+      "values": [
+        "ASMBA64-R23M2-J7JRJV,ASN2CB5-Q7XKD-4TF6PL"
+      ]
+    }
+  },
+  "kraken/get_spot_closed_strategies": {
+    "strategy_type": {
+      "reason": "strategy kind selector",
+      "values": [
+        "twap"
+      ]
+    }
+  },
+  "lighter/get_candles": {
+    "merge_mark_price": {
+      "reason": "mark-price merge flag",
+      "values": [
+        "true"
+      ]
+    }
+  },
+  "kraken/get_otc_spot_trade_history": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        0
+      ]
+    }
+  },
+  "kraken/get_otc_options_trade_history": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        0
+      ]
+    }
+  },
+  "kraken/get_prime_settlement_batches": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        0
+      ]
+    }
+  },
+  "kraken/get_custody_vaults": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        "0"
+      ]
+    }
+  },
+  "kraken/get_custody_tasks": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        "0"
+      ]
+    }
+  },
+  "kraken/get_custody_task_activities": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        "0"
+      ]
+    }
+  },
+  "kraken/get_custody_transactions": {
+    "page_size": {
+      "reason": "record count per page",
+      "values": [
+        "25"
+      ]
+    }
+  },
+  "kraken/create_custody_task": {
+    "duration_seconds": {
+      "reason": "task expiry in seconds",
+      "values": [
+        3600
+      ]
+    },
+    "instructions/[]/fee_asset": {
+      "reason": "fee asset code",
+      "values": [
+        "BTC"
+      ]
+    },
+    "instructions/[]/fee_asset_class": {
+      "reason": "fee asset class",
+      "values": [
+        "currency"
+      ]
+    },
+    "instructions/[]/fee_level": {
+      "reason": "fee tier name",
+      "values": [
+        "normal"
+      ]
+    },
+    "instructions/[]/fee_quote_id": {
+      "reason": "server-issued fee quote identifier",
+      "values": [
+        "fee-quote-1"
+      ]
+    }
+  },
+  "extended/get_bridge_quote": {
+    "operation": {
+      "reason": "bridge direction",
+      "values": [
+        "DEPOSIT"
+      ]
+    }
+  },
+  "lighter/get_guilds": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        "0"
+      ]
+    }
+  },
+  "lighter/get_guild_leaderboard": {
+    "offset": {
+      "reason": "pagination offset",
+      "values": [
+        "0"
+      ]
+    }
+  },
+  "lighter/create_guild_duel_challenge": {
+    "duration_secs": {
+      "reason": "duel length in seconds",
+      "values": [
+        "172800"
+      ]
+    }
+  }
+}

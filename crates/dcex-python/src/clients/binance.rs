@@ -1,0 +1,155 @@
+use super::*;
+
+#[pyclass(name = "BinanceHttpClient")]
+struct PythonBinanceHttpClient {
+    client: BinanceClient,
+}
+
+#[pymethods]
+impl PythonBinanceHttpClient {
+    #[new]
+    #[pyo3(signature = (
+        api_key=None,
+        api_secret=None,
+        timeout=10.0,
+        spot_base_url=None,
+        futures_base_url=None,
+        options_base_url=None,
+        coin_futures_base_url=None,
+        portfolio_margin_base_url=None,
+        alpha_base_url=None
+    ))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        api_key: Option<String>,
+        api_secret: Option<String>,
+        timeout: f64,
+        spot_base_url: Option<String>,
+        futures_base_url: Option<String>,
+        options_base_url: Option<String>,
+        coin_futures_base_url: Option<String>,
+        portfolio_margin_base_url: Option<String>,
+        alpha_base_url: Option<String>,
+    ) -> PyResult<Self> {
+        let timeout = http_timeout(timeout)?;
+        Ok(Self {
+            client: BinanceClient::with_all_base_urls(
+                api_key,
+                api_secret,
+                timeout,
+                spot_base_url.unwrap_or_else(|| "https://api.binance.com".to_string()),
+                futures_base_url.unwrap_or_else(|| "https://fapi.binance.com".to_string()),
+                options_base_url.unwrap_or_else(|| "https://eapi.binance.com".to_string()),
+            )
+            .map_err(to_py_runtime_error)?
+            .with_coin_futures_base_url(
+                coin_futures_base_url.unwrap_or_else(|| "https://dapi.binance.com".into()),
+            )
+            .with_portfolio_margin_base_url(
+                portfolio_margin_base_url.unwrap_or_else(|| "https://papi.binance.com".into()),
+            )
+            .with_alpha_base_url(
+                alpha_base_url.unwrap_or_else(|| "https://www.binance.com".into()),
+            ),
+        })
+    }
+
+    fn set_product_table(&mut self, table: PyRef<'_, PythonProductTable>) {
+        self.client.set_product_table(table.table.clone());
+    }
+
+    #[pyo3(signature = (method, path, params=None, signed=true))]
+    fn request_raw_auto_json(
+        &self,
+        py: Python<'_>,
+        method: &str,
+        path: String,
+        params: Option<Vec<(String, String)>>,
+        signed: bool,
+    ) -> PyResult<PythonJsonResponse> {
+        let client = self.client.clone();
+        let method = http_method(method)?;
+        python_json_http_request(py, move || {
+            client.request_raw_auto_blocking(method, path, params.unwrap_or_default(), signed)
+        })
+    }
+
+    #[pyo3(signature = (method, path, params=None, signed=true))]
+    fn request_raw_auto_json_async<'py>(
+        &self,
+        py: Python<'py>,
+        method: &str,
+        path: String,
+        params: Option<Vec<(String, String)>>,
+        signed: bool,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        let method = http_method(method)?;
+        let params = params.unwrap_or_default();
+        python_json_http_request_async(py, async move {
+            client.request_raw_auto(method, path, params, signed).await
+        })
+    }
+
+    #[pyo3(signature = (method_name, params=None))]
+    fn public_request_json(
+        &self,
+        py: Python<'_>,
+        method_name: String,
+        params: Option<PythonRequestParams>,
+    ) -> PyResult<PythonJsonResponse> {
+        let client = self.client.clone();
+        python_validated_json_request(py, method_name, params, |method_name, params| async move {
+            client.public_request(&method_name, params).await
+        })
+    }
+
+    #[pyo3(signature = (method_name, params=None))]
+    fn public_request_json_async<'py>(
+        &self,
+        py: Python<'py>,
+        method_name: String,
+        params: Option<PythonRequestParams>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        python_validated_json_request_async(
+            py,
+            method_name,
+            params,
+            |method_name, params| async move { client.public_request(&method_name, params).await },
+        )
+    }
+
+    #[pyo3(signature = (method_name, params=None))]
+    fn private_request_json(
+        &self,
+        py: Python<'_>,
+        method_name: String,
+        params: Option<PythonRequestParams>,
+    ) -> PyResult<PythonJsonResponse> {
+        let client = self.client.clone();
+        python_validated_json_request(py, method_name, params, |method_name, params| async move {
+            client.private_request(&method_name, params).await
+        })
+    }
+
+    #[pyo3(signature = (method_name, params=None))]
+    fn private_request_json_async<'py>(
+        &self,
+        py: Python<'py>,
+        method_name: String,
+        params: Option<PythonRequestParams>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        let client = self.client.clone();
+        python_validated_json_request_async(
+            py,
+            method_name,
+            params,
+            |method_name, params| async move { client.private_request(&method_name, params).await },
+        )
+    }
+}
+
+pub(super) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<PythonBinanceHttpClient>()
+}

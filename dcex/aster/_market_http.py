@@ -1,0 +1,443 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+"""Aster V3 public market-data HTTP client backed by Rust."""
+
+from typing import Any
+
+from dcex._input_codec import normalize_params
+
+from ..utils.common import Common
+from ._http_manager import HTTPManager
+from ._withdrawals_http import MarketHTTPWithdrawalsHTTP
+
+
+class MarketHTTP(MarketHTTPWithdrawalsHTTP, HTTPManager):
+    """HTTP client for Aster V3 public market APIs."""
+
+    def _native_public(self, method_name: str, params: list[tuple[str, str]]) -> Any:  # noqa: ANN401
+        """Call a Rust-backed Aster public method and decode its JSON body."""
+        if self._native_client is None:
+            raise RuntimeError("Aster native client is required for public market methods.")
+        return self._native_response(method_name, params, private=False)
+
+    @staticmethod
+    def _params(**kwargs: object) -> list[tuple[str, str]]:
+        """Convert optional Python arguments into native string pairs."""
+        kwargs = normalize_params(kwargs)
+        params: list[tuple[str, str]] = []
+        for key, value in kwargs.items():
+            if value is None:
+                continue
+            if isinstance(value, list):
+                params.extend((key, str(item)) for item in value)
+            else:
+                params.append((key, str(value)))
+        return params
+
+    def _symbol(self, product_symbol: str) -> str:
+        if "-" not in product_symbol:
+            return product_symbol
+        ptm = getattr(self, "ptm", None)
+        if ptm is None:
+            return product_symbol
+        return ptm.get_exchange_symbol(Common.ASTER, product_symbol)
+
+    def ping_spot(self) -> dict[str, Any] | list[Any]:
+        """Test Aster spot API connectivity."""
+        return self._native_public("ping_spot", [])
+
+    def ping_futures(self) -> dict[str, Any] | list[Any]:
+        """Test Aster futures API connectivity."""
+        return self._native_public("ping_futures", [])
+
+    def get_spot_server_time(self) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster spot server time."""
+        return self._native_public("get_spot_server_time", [])
+
+    def get_futures_server_time(self) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures server time."""
+        return self._native_public("get_futures_server_time", [])
+
+    def get_spot_exchange_info(self) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster spot trading specifications."""
+        return self._native_public("get_spot_exchange_info", [])
+
+    def get_futures_exchange_info(self) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures trading specifications."""
+        return self._native_public("get_futures_exchange_info", [])
+
+    def get_futures_remaining_openable_notional(
+        self, product_symbol: str, leverage: int
+    ) -> dict[str, Any] | list[Any]:
+        """Get the symbol-wide remaining openable notional at a leverage tier."""
+        return self._native_public(
+            "get_futures_remaining_openable_notional",
+            self._params(product_symbol=self._symbol(product_symbol), leverage=leverage),
+        )
+
+    def get_spot_orderbook(
+        self,
+        product_symbol: str,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster spot order-book depth."""
+        return self._native_public(
+            "get_spot_orderbook",
+            self._params(product_symbol=self._symbol(product_symbol), limit=limit),
+        )
+
+    def get_futures_orderbook(
+        self,
+        product_symbol: str,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures order-book depth."""
+        return self._native_public(
+            "get_futures_orderbook",
+            self._params(product_symbol=self._symbol(product_symbol), limit=limit),
+        )
+
+    def get_spot_recent_trades(
+        self,
+        product_symbol: str,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve recent Aster spot trades."""
+        return self._native_public(
+            "get_spot_recent_trades",
+            self._params(product_symbol=self._symbol(product_symbol), limit=limit),
+        )
+
+    def get_futures_recent_trades(
+        self,
+        product_symbol: str,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve recent Aster futures trades."""
+        return self._native_public(
+            "get_futures_recent_trades",
+            self._params(product_symbol=self._symbol(product_symbol), limit=limit),
+        )
+
+    def get_spot_historical_trades(
+        self,
+        product_symbol: str,
+        limit: int | None = None,
+        fromId: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve historical Aster spot trades."""
+        return self._native_public(
+            "get_spot_historical_trades",
+            self._params(product_symbol=self._symbol(product_symbol), limit=limit, fromId=fromId),
+        )
+
+    def get_futures_historical_trades(
+        self,
+        product_symbol: str,
+        limit: int | None = None,
+        fromId: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve historical Aster futures trades."""
+        return self._native_public(
+            "get_futures_historical_trades",
+            self._params(product_symbol=self._symbol(product_symbol), limit=limit, fromId=fromId),
+        )
+
+    def get_spot_agg_trades(
+        self,
+        product_symbol: str,
+        fromId: int | None = None,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve aggregate Aster spot trades."""
+        return self._native_public(
+            "get_spot_agg_trades",
+            self._params(
+                product_symbol=self._symbol(product_symbol),
+                fromId=fromId,
+                startTime=startTime,
+                endTime=endTime,
+                limit=limit,
+            ),
+        )
+
+    def get_futures_agg_trades(
+        self,
+        product_symbol: str,
+        fromId: int | None = None,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve aggregate Aster futures trades."""
+        return self._native_public(
+            "get_futures_agg_trades",
+            self._params(
+                product_symbol=self._symbol(product_symbol),
+                fromId=fromId,
+                startTime=startTime,
+                endTime=endTime,
+                limit=limit,
+            ),
+        )
+
+    def get_spot_klines(
+        self,
+        product_symbol: str,
+        interval: str,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster spot candlesticks."""
+        return self._native_public(
+            "get_spot_klines",
+            self._params(
+                product_symbol=self._symbol(product_symbol),
+                interval=interval,
+                startTime=startTime,
+                endTime=endTime,
+                limit=limit,
+            ),
+        )
+
+    def get_futures_klines(
+        self,
+        product_symbol: str,
+        interval: str,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures candlesticks."""
+        return self._native_public(
+            "get_futures_klines",
+            self._params(
+                product_symbol=self._symbol(product_symbol),
+                interval=interval,
+                startTime=startTime,
+                endTime=endTime,
+                limit=limit,
+            ),
+        )
+
+    def get_futures_index_price_klines(
+        self,
+        pair: str,
+        interval: str,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """
+        Retrieve Aster futures index-price candlesticks.
+
+        The official Aster V3 docs flag this path as unverified against the
+        current server and mention an undocumented ``/fapi/v3/marketKlines``
+        alternative; confirm availability before relying on it.
+        """
+        return self._native_public(
+            "get_futures_index_price_klines",
+            self._params(
+                pair=pair,
+                interval=interval,
+                startTime=startTime,
+                endTime=endTime,
+                limit=limit,
+            ),
+        )
+
+    def get_futures_mark_price_klines(
+        self,
+        product_symbol: str,
+        interval: str,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """
+        Retrieve Aster futures mark-price candlesticks.
+
+        The official Aster V3 docs flag this path as unverified against the
+        current server and mention an undocumented ``/fapi/v3/marketKlines``
+        alternative; confirm availability before relying on it.
+        """
+        return self._native_public(
+            "get_futures_mark_price_klines",
+            self._params(
+                product_symbol=self._symbol(product_symbol),
+                interval=interval,
+                startTime=startTime,
+                endTime=endTime,
+                limit=limit,
+            ),
+        )
+
+    def get_spot_ticker_24hr(
+        self,
+        product_symbol: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster spot 24-hour ticker data."""
+        symbol = self._symbol(product_symbol) if product_symbol else None
+        return self._native_public(
+            "get_spot_ticker_24hr",
+            self._params(product_symbol=symbol),
+        )
+
+    def get_futures_ticker_24hr(
+        self,
+        product_symbol: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures 24-hour ticker data."""
+        symbol = self._symbol(product_symbol) if product_symbol else None
+        return self._native_public(
+            "get_futures_ticker_24hr",
+            self._params(product_symbol=symbol),
+        )
+
+    def get_spot_ticker_price(
+        self,
+        product_symbol: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve latest Aster spot prices."""
+        symbol = self._symbol(product_symbol) if product_symbol else None
+        return self._native_public(
+            "get_spot_ticker_price",
+            self._params(product_symbol=symbol),
+        )
+
+    def get_futures_ticker_price(
+        self,
+        product_symbol: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve latest Aster futures prices."""
+        symbol = self._symbol(product_symbol) if product_symbol else None
+        return self._native_public(
+            "get_futures_ticker_price",
+            self._params(product_symbol=symbol),
+        )
+
+    def get_spot_book_ticker(
+        self,
+        product_symbol: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster spot best bid and ask prices."""
+        symbol = self._symbol(product_symbol) if product_symbol else None
+        return self._native_public(
+            "get_spot_book_ticker",
+            self._params(product_symbol=symbol),
+        )
+
+    def get_futures_book_ticker(
+        self,
+        product_symbol: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures best bid and ask prices."""
+        symbol = self._symbol(product_symbol) if product_symbol else None
+        return self._native_public(
+            "get_futures_book_ticker",
+            self._params(product_symbol=symbol),
+        )
+
+    def get_spot_commission_rate(
+        self,
+        product_symbol: str,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve signed Aster spot commission rates."""
+        return self._native_private(
+            "get_spot_commission_rate",
+            self._native_params(product_symbol=product_symbol),
+        )
+
+    def get_futures_premium_index(
+        self,
+        product_symbol: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures mark and index prices."""
+        symbol = self._symbol(product_symbol) if product_symbol else None
+        return self._native_public(
+            "get_futures_premium_index",
+            self._params(product_symbol=symbol),
+        )
+
+    def get_futures_funding_rate(
+        self,
+        product_symbol: str | None = None,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures funding-rate history."""
+        symbol = self._symbol(product_symbol) if product_symbol else None
+        return self._native_public(
+            "get_futures_funding_rate",
+            self._params(
+                product_symbol=symbol,
+                startTime=startTime,
+                endTime=endTime,
+                limit=limit,
+            ),
+        )
+
+    def get_futures_funding_info(
+        self,
+        product_symbol: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures funding-rate configuration."""
+        symbol = self._symbol(product_symbol) if product_symbol else None
+        return self._native_public(
+            "get_futures_funding_info",
+            self._params(product_symbol=symbol),
+        )
+
+    def get_futures_index_references(
+        self,
+        product_symbol: str,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures index reference components."""
+        return self._native_public(
+            "get_futures_index_references",
+            self._params(product_symbol=self._symbol(product_symbol)),
+        )
+
+    def get_asset_logos(self) -> dict[str, Any] | list[Any]:
+        """GET /fapi/v3/common/asset/all-asset-logo."""
+        return self._native_public("get_asset_logos", self._native_params())
+
+    def get_futures_market_klines(self, symbol: str, **params: object) -> Any:  # noqa: ANN401
+        """
+        Query the documented marketKlines route with caller-supplied wire parameters.
+
+        Official spec incomplete; not verified live. The public BTCUSDT probe returned
+        Invalid symbol. Use native symbol identifiers supplied by the exchange.
+        """
+        return self._native_public(
+            "get_futures_market_klines", self._params(symbol=symbol, **params)
+        )
+
+    def get_spot_optimized_ticker_24hr(self, *, symbol: str | None = None, **params: object) -> Any:  # noqa: ANN401
+        """
+        Query the alternative spot ticker using native symbols.
+
+        Official spec incomplete; not verified live beyond a public BTCUSDT GET probe.
+        """
+        return self._native_public(
+            "get_spot_optimized_ticker_24hr", self._params(symbol=symbol, **params)
+        )
+
+    def get_chain_locked_aster(self) -> Any:  # noqa: ANN401
+        """Query the total ASTER locked in 208-week staking positions."""
+        return self._native_public("get_chain_locked_aster", self._params())
+
+    def get_announcement(self, *, id: int) -> Any:  # noqa: ANN401
+        """Get a public Aster announcement by its numeric ID."""
+        return self._native_public("get_announcement", self._params(id=id))
+
+    def search_announcements(
+        self, *, page: int = 1, size: int = 10, category: str | None = None
+    ) -> Any:  # noqa: ANN401
+        """Search public Aster announcements by page and optional category."""
+        return self._native_public(
+            "search_announcements", self._params(page=page, size=size, category=category)
+        )

@@ -1,0 +1,934 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+"""Aster V3 private trading HTTP client."""
+
+from typing import Any
+
+from .._operation_guards import require_confirmation
+from ..enums import OrderSide
+from ._batch_http import TradeHTTPBatchHTTP
+from ._http_manager import HTTPManager
+from ._transfers_http import TradeHTTPTransfersHTTP
+from ._withdrawals_http import TradeHTTPWithdrawalsHTTP
+
+
+class TradeHTTP(TradeHTTPBatchHTTP, TradeHTTPTransfersHTTP, TradeHTTPWithdrawalsHTTP, HTTPManager):
+    """HTTP client for Aster V3 private trading operations."""
+
+    def place_spot_order(
+        self,
+        product_symbol: str,
+        side: str | OrderSide,
+        type_: str,
+        quantity: str | None = None,
+        quoteOrderQty: str | None = None,
+        price: str | None = None,
+        timeInForce: str | None = None,
+        newClientOrderId: str | None = None,
+        stopPrice: str | None = None,
+        nonce: int | None = None,
+        selfTradingProtectionMode: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Place an Aster spot order."""
+        return self._native_private(
+            "place_spot_order",
+            self._native_params(
+                nonce=nonce,
+                product_symbol=product_symbol,
+                side=side,
+                type_=type_,
+                timeInForce=timeInForce,
+                quantity=quantity,
+                quoteOrderQty=quoteOrderQty,
+                price=price,
+                newClientOrderId=newClientOrderId,
+                stopPrice=stopPrice,
+                selfTradingProtectionMode=selfTradingProtectionMode,
+            ),
+        )
+
+    def cancel_spot_order(
+        self,
+        product_symbol: str,
+        orderId: int | None = None,
+        origClientOrderId: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Cancel an Aster spot order."""
+        if orderId is None and origClientOrderId is None:
+            raise ValueError("Specify orderId or origClientOrderId.")
+        return self._native_private(
+            "cancel_spot_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=orderId,
+                origClientOrderId=origClientOrderId,
+            ),
+        )
+
+    def get_spot_order(
+        self,
+        product_symbol: str,
+        orderId: int | None = None,
+        origClientOrderId: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Query an Aster spot order."""
+        if orderId is None and origClientOrderId is None:
+            raise ValueError("Specify orderId or origClientOrderId.")
+        return self._native_private(
+            "get_spot_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=orderId,
+                origClientOrderId=origClientOrderId,
+            ),
+        )
+
+    def get_spot_open_order(
+        self,
+        product_symbol: str,
+        orderId: int | None = None,
+        origClientOrderId: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Query one current Aster spot order."""
+        if orderId is None and origClientOrderId is None:
+            raise ValueError("Specify orderId or origClientOrderId.")
+        return self._native_private(
+            "get_spot_open_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=orderId,
+                origClientOrderId=origClientOrderId,
+            ),
+        )
+
+    def get_spot_open_orders(
+        self,
+        product_symbol: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve current Aster spot orders."""
+        return self._native_private(
+            "get_spot_open_orders",
+            self._native_params(product_symbol=product_symbol),
+        )
+
+    def cancel_all_spot_open_orders(
+        self,
+        product_symbol: str,
+        orderIdList: list[int] | None = None,
+        origClientOrderIdList: list[str] | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Cancel all or selected open Aster spot orders for a symbol."""
+        return self._native_private(
+            "cancel_all_spot_open_orders",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderIdList=orderIdList,
+                origClientOrderIdList=origClientOrderIdList,
+            ),
+        )
+
+    def get_spot_all_orders(
+        self,
+        product_symbol: str,
+        orderId: int | None = None,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster spot order history."""
+        return self._native_private(
+            "get_spot_all_orders",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=orderId,
+                startTime=startTime,
+                endTime=endTime,
+                limit=limit,
+            ),
+        )
+
+    def get_spot_user_trades(
+        self,
+        product_symbol: str | None = None,
+        orderId: int | None = None,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        fromId: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster spot account trades."""
+        return self._native_private(
+            "get_spot_user_trades",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=orderId,
+                startTime=startTime,
+                endTime=endTime,
+                fromId=fromId,
+                limit=limit,
+            ),
+        )
+
+    def place_futures_order(
+        self,
+        product_symbol: str,
+        side: str | OrderSide,
+        type_: str,
+        quantity: str | None = None,
+        positionSide: str | None = None,
+        timeInForce: str | None = None,
+        reduceOnly: bool | None = None,
+        price: str | None = None,
+        newClientOrderId: str | None = None,
+        stopPrice: str | None = None,
+        closePosition: bool | None = None,
+        activationPrice: str | None = None,
+        callbackRate: str | None = None,
+        workingType: str | None = None,
+        priceProtect: bool | None = None,
+        newOrderRespType: str | None = None,
+        pegPriceType: str | None = None,
+        stpMode: str | None = None,
+        nonce: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Place an Aster futures order."""
+        return self._native_private(
+            "place_futures_order",
+            self._native_params(
+                nonce=nonce,
+                product_symbol=product_symbol,
+                side=side,
+                positionSide=positionSide,
+                type_=type_,
+                timeInForce=timeInForce,
+                quantity=quantity,
+                reduceOnly=reduceOnly,
+                price=price,
+                newClientOrderId=newClientOrderId,
+                stopPrice=stopPrice,
+                closePosition=closePosition,
+                activationPrice=activationPrice,
+                callbackRate=callbackRate,
+                workingType=workingType,
+                priceProtect=priceProtect,
+                newOrderRespType=newOrderRespType,
+                pegPriceType=pegPriceType,
+                stpMode=stpMode,
+            ),
+        )
+
+    def modify_futures_order(
+        self,
+        product_symbol: str,
+        quantity: str,
+        price: str,
+        orderId: int | None = None,
+        origClientOrderId: str | None = None,
+        side: str | OrderSide | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Modify an open Aster futures order; a given side is checked against the order's."""
+        if orderId is None and origClientOrderId is None:
+            raise ValueError("Specify orderId or origClientOrderId.")
+        return self._native_private(
+            "modify_futures_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=orderId,
+                origClientOrderId=origClientOrderId,
+                side=side,
+                quantity=quantity,
+                price=price,
+            ),
+        )
+
+    def place_futures_chase_order(
+        self,
+        product_symbol: str,
+        side: str | OrderSide,
+        quantityUnit: str,
+        quantity: str,
+        positionSide: str | None = None,
+        reduceOnly: bool | None = None,
+        chaseOffset: str | None = None,
+        chaseOffsetType: str | None = None,
+        maxChaseOffset: str | None = None,
+        maxChaseOffsetType: str | None = None,
+        timeInForce: str | None = None,
+        clientStrategyId: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Place an Aster futures chase order."""
+        return self._native_private(
+            "place_futures_chase_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                side=side,
+                positionSide=positionSide,
+                quantityUnit=quantityUnit,
+                quantity=quantity,
+                reduceOnly=reduceOnly,
+                chaseOffset=chaseOffset,
+                chaseOffsetType=chaseOffsetType,
+                maxChaseOffset=maxChaseOffset,
+                maxChaseOffsetType=maxChaseOffsetType,
+                timeInForce=timeInForce,
+                clientStrategyId=clientStrategyId,
+            ),
+        )
+
+    def modify_futures_chase_order(
+        self,
+        product_symbol: str,
+        strategyId: int | None = None,
+        clientStrategyId: str | None = None,
+        quantity: str | None = None,
+        quantityUnit: str | None = None,
+        chaseOffset: str | None = None,
+        maxChaseOffset: str | None = None,
+        query: bool | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Modify an active Aster futures chase order, or read it back with query=True."""
+        return self._native_private(
+            "modify_futures_chase_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                strategyId=strategyId,
+                clientStrategyId=clientStrategyId,
+                quantity=quantity,
+                quantityUnit=quantityUnit,
+                chaseOffset=chaseOffset,
+                maxChaseOffset=maxChaseOffset,
+                query=query,
+            ),
+        )
+
+    def get_futures_order(
+        self,
+        product_symbol: str,
+        orderId: int | None = None,
+        origClientOrderId: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Query an Aster futures order."""
+        if orderId is None and origClientOrderId is None:
+            raise ValueError("Specify orderId or origClientOrderId.")
+        return self._native_private(
+            "get_futures_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=orderId,
+                origClientOrderId=origClientOrderId,
+            ),
+        )
+
+    def cancel_futures_order(
+        self,
+        product_symbol: str,
+        orderId: int | None = None,
+        origClientOrderId: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Cancel an Aster futures order."""
+        if orderId is None and origClientOrderId is None:
+            raise ValueError("Specify orderId or origClientOrderId.")
+        return self._native_private(
+            "cancel_futures_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=orderId,
+                origClientOrderId=origClientOrderId,
+            ),
+        )
+
+    def cancel_all_futures_open_orders(
+        self,
+        product_symbol: str,
+    ) -> dict[str, Any] | list[Any]:
+        """Cancel all open Aster futures orders for a symbol."""
+        return self._native_private(
+            "cancel_all_futures_open_orders",
+            self._native_params(product_symbol=product_symbol),
+        )
+
+    def set_futures_countdown_cancel_all(
+        self,
+        product_symbol: str,
+        countdownTime: int,
+    ) -> dict[str, Any] | list[Any]:
+        """Set automatic cancellation of Aster futures open orders."""
+        return self._native_private(
+            "set_futures_countdown_cancel_all",
+            self._native_params(product_symbol=product_symbol, countdownTime=countdownTime),
+        )
+
+    def get_futures_open_order(
+        self,
+        product_symbol: str,
+        orderId: int | None = None,
+        origClientOrderId: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Query one current Aster futures order."""
+        if orderId is None and origClientOrderId is None:
+            raise ValueError("Specify orderId or origClientOrderId.")
+        return self._native_private(
+            "get_futures_open_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=orderId,
+                origClientOrderId=origClientOrderId,
+            ),
+        )
+
+    def get_futures_open_orders(
+        self,
+        product_symbol: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve current Aster futures orders."""
+        return self._native_private(
+            "get_futures_open_orders",
+            self._native_params(product_symbol=product_symbol),
+        )
+
+    def get_futures_all_orders(
+        self,
+        product_symbol: str,
+        orderId: int | None = None,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Retrieve Aster futures order history."""
+        return self._native_private(
+            "get_futures_all_orders",
+            self._native_params(
+                product_symbol=product_symbol,
+                orderId=orderId,
+                startTime=startTime,
+                endTime=endTime,
+                limit=limit,
+            ),
+        )
+
+    def set_futures_leverage(
+        self,
+        product_symbol: str,
+        leverage: int,
+    ) -> dict[str, Any] | list[Any]:
+        """Change Aster futures initial leverage."""
+        return self._native_private(
+            "set_futures_leverage",
+            self._native_params(product_symbol=product_symbol, leverage=leverage),
+        )
+
+    def set_futures_margin_type(
+        self,
+        product_symbol: str,
+        marginType: str,
+    ) -> dict[str, Any] | list[Any]:
+        """Change an Aster futures symbol margin type."""
+        return self._native_private(
+            "set_futures_margin_type",
+            self._native_params(product_symbol=product_symbol, marginType=marginType),
+        )
+
+    def place_futures_strategy_order(
+        self,
+        strategyType: str,
+        subOrderList: list[dict[str, Any]],
+        clientStrategyId: str | None = None,
+        builder: str | None = None,
+        feeRate: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Place an Aster futures strategy order."""
+        return self._native_private(
+            "place_futures_strategy_order",
+            self._native_params(
+                clientStrategyId=clientStrategyId,
+                strategyType=strategyType,
+                subOrderList=subOrderList,
+                builder=builder,
+                feeRate=feeRate,
+            ),
+        )
+
+    def update_futures_strategy_order(
+        self,
+        strategyId: int,
+        strategyType: str,
+        subOrderList: list[dict[str, Any]],
+    ) -> dict[str, Any] | list[Any]:
+        """Update an Aster futures strategy order."""
+        return self._native_private(
+            "update_futures_strategy_order",
+            self._native_params(
+                strategyId=strategyId,
+                strategyType=strategyType,
+                subOrderList=subOrderList,
+            ),
+        )
+
+    def get_futures_strategy_open_order(
+        self,
+        strategyType: str,
+        strategyId: int | None = None,
+        clientStrategyId: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Query an open Aster futures strategy order."""
+        return self._native_private(
+            "get_futures_strategy_open_order",
+            self._native_params(
+                strategyId=strategyId,
+                clientStrategyId=clientStrategyId,
+                strategyType=strategyType,
+            ),
+        )
+
+    def get_futures_strategy_history_order(
+        self,
+        strategyType: str,
+        strategyId: int | None = None,
+        clientStrategyId: str | None = None,
+        startTime: int | None = None,
+        endTime: int | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Query Aster futures strategy-order history."""
+        return self._native_private(
+            "get_futures_strategy_history_order",
+            self._native_params(
+                strategyId=strategyId,
+                clientStrategyId=clientStrategyId,
+                strategyType=strategyType,
+                startTime=startTime,
+                endTime=endTime,
+                limit=limit,
+            ),
+        )
+
+    def noop_spot(self, nonce: int) -> dict[str, Any] | list[Any]:
+        """
+        Attempt to invalidate a pending request using its original nonce.
+
+        Success is not guaranteed if the original request has already executed.
+        """
+        return self._native_private("noop_spot", self._native_params(nonce=nonce))
+
+    def noop_futures(self, nonce: int) -> dict[str, Any] | list[Any]:
+        """
+        Attempt to invalidate a pending request using its original nonce.
+
+        Success is not guaranteed if the original request has already executed.
+        """
+        return self._native_private("noop_futures", self._native_params(nonce=nonce))
+
+    def guarded_cancel_futures_order(
+        self,
+        product_symbol: str,
+        nonce: int,
+        *,
+        orderId: int | None = None,
+        origClientOrderId: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """Cancel using the nonce of the original order placement."""
+        return self._native_private(
+            "guarded_cancel_futures_order",
+            self._native_params(
+                product_symbol=product_symbol,
+                nonce=nonce,
+                orderId=orderId,
+                origClientOrderId=origClientOrderId,
+            ),
+        )
+
+    def trigger_futures_asset_exchange(
+        self, *, confirm: bool = False
+    ) -> dict[str, Any] | list[Any]:
+        """
+        POST /fapi/v3/assetExchange.
+
+        Requires confirm=True. This immediately converts Multi-Assets balances.
+        """
+        require_confirmation(confirm)
+        return self._native_private(
+            "trigger_futures_asset_exchange", self._native_params(confirm=confirm)
+        )
+
+    def get_sub_accounts(self) -> dict[str, Any] | list[Any]:
+        """GET /fapi/v3/getSubAccountList."""
+        return self._native_private("get_sub_accounts", self._native_params())
+
+    def get_direct_announcements(
+        self, *, page: int | None = None, size: int | None = None
+    ) -> dict[str, Any] | list[Any]:
+        """GET /fapi/v3/announcement/direct."""
+        return self._native_private(
+            "get_direct_announcements", self._native_params(page=page, size=size)
+        )
+
+    def get_direct_announcement(self, *, id: int) -> dict[str, Any] | list[Any]:
+        """GET /fapi/v3/announcement/directById."""
+        return self._native_private("get_direct_announcement", self._native_params(id=id))
+
+    def create_sub_account_signed(
+        self,
+        *,
+        sub_account_name: str,
+        sub_source_addr: str,
+        nonce: int,
+        user: str,
+        signer: str,
+        child_signature: str,
+        signature: str,
+    ) -> dict[str, Any] | list[Any]:
+        """
+        POST /fapi/v3/createSubAccount. Supply wallet signatures created exactly as documented
+        by Aster; the nonce and signatures are forwarded unchanged.
+        """
+        return self._native_private(
+            "create_sub_account_signed",
+            self._native_params(
+                subAccountName=sub_account_name,
+                subSourceAddr=sub_source_addr,
+                nonce=nonce,
+                user=user,
+                signer=signer,
+                childSignature=child_signature,
+                signature=signature,
+            ),
+        )
+
+    def update_sub_account_signed(
+        self,
+        *,
+        sub_source_addr: str,
+        nonce: int,
+        user: str,
+        signer: str,
+        signature: str,
+        sub_account_name: str | None = None,
+        status: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """
+        POST /fapi/v3/updateSubAccount. Supply wallet signatures created exactly as documented
+        by Aster; the nonce and signatures are forwarded unchanged.
+        """
+        return self._native_private(
+            "update_sub_account_signed",
+            self._native_params(
+                subSourceAddr=sub_source_addr,
+                nonce=nonce,
+                user=user,
+                signer=signer,
+                subAccountName=sub_account_name,
+                status=status,
+                signature=signature,
+            ),
+        )
+
+    def bind_sub_account_signed(
+        self,
+        *,
+        child_address: str,
+        name: str,
+        nonce: int,
+        user: str,
+        child_signature: str,
+        signature: str,
+    ) -> dict[str, Any] | list[Any]:
+        """
+        POST /fapi/v3/sub-accounts/bind. Supply wallet signatures created exactly as documented
+        by Aster; the nonce and signatures are forwarded unchanged.
+        """
+        return self._native_private(
+            "bind_sub_account_signed",
+            self._native_params(
+                childAddress=child_address,
+                name=name,
+                nonce=nonce,
+                user=user,
+                childSignature=child_signature,
+                signature=signature,
+            ),
+        )
+
+    def register_agent_signed(
+        self,
+        *,
+        user: str,
+        nonce: int,
+        agent_name: str,
+        agent_address: str,
+        expired: int,
+        signature_chain_id: int,
+        can_spot_trade: bool,
+        can_perp_trade: bool,
+        can_withdraw: bool,
+        signature: str,
+        ip_whitelist: str | None = None,
+        agent_code: str | None = None,
+    ) -> dict[str, Any] | list[Any]:
+        """
+        POST /fapi/v3/registerAndApproveAgent. Supply wallet signatures created exactly as
+        documented by Aster; the nonce and signatures are forwarded unchanged.
+        """
+        return self._native_private(
+            "register_agent_signed",
+            self._native_params(
+                user=user,
+                nonce=nonce,
+                agentName=agent_name,
+                agentAddress=agent_address,
+                expired=expired,
+                signatureChainId=signature_chain_id,
+                canSpotTrade=can_spot_trade,
+                canPerpTrade=can_perp_trade,
+                canWithdraw=can_withdraw,
+                ipWhitelist=ip_whitelist,
+                signature=signature,
+                agentCode=agent_code,
+            ),
+        )
+
+    def migrate_user_assets_signed(
+        self, *, user: str, nonce: int, signature: str
+    ) -> dict[str, Any] | list[Any]:
+        """
+        POST /fapi/v3/asset/migrateUser: migrate every asset with a positive available balance.
+
+        Migrations have no second confirmation; they execute on submit. The source account
+        (user) must have no open positions or orders, and a batch moves up to 300 assets.
+        Sign the URL-encoded user and nonce with the source wallet's key (EIP-712 for EVM,
+        Ed25519 for Solana), as Aster's 70_migrateUser.js demo does; this method forwards the
+        signed form unchanged. Aster's docs name the destination only as the authenticated
+        account. Keep the returned batchId for get_asset_migration_history.
+        Source: https://github.com/asterdex/api-docs/blob/master/V3%28Recommended%29/EN/aster-finance-futures-api-v3.md#migrate-user-assets-withdraw
+        """
+        return self._native_private(
+            "migrate_user_assets_signed",
+            self._native_params(user=user, nonce=nonce, signature=signature),
+        )
+
+    def get_asset_migration_history(self, *, batch_id: str) -> dict[str, Any] | list[Any]:
+        """Query a migration batch with the authenticated destination account."""
+        return self._native_private(
+            "get_asset_migration_history", self._native_params(batchId=batch_id)
+        )
+
+    def get_builder_user_accounts(
+        self,
+        *,
+        user_addresses: str | None = None,
+        symbol: str | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+    ) -> Any:  # noqa: ANN401
+        """
+        Query userAccounts for users who approved this builder.
+
+        Uses the authenticated builder identity; pagination and eligibility are enforced by Aster.
+        Source: https://github.com/asterdex/api-docs/blob/master/V3(Recommended)/EN/aster-finance-futures-api-v3.md
+        """
+        return self._native_private(
+            "get_builder_user_accounts",
+            self._native_params(
+                userAddresses=user_addresses,
+                symbol=symbol,
+                page=page,
+                limit=limit,
+            ),
+        )
+
+    def get_builder_user_open_orders(
+        self,
+        *,
+        user_addresses: str | None = None,
+        symbol: str | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+    ) -> Any:  # noqa: ANN401
+        """
+        Query userOpenOrders for users who approved this builder.
+
+        Uses the authenticated builder identity; pagination and eligibility are enforced by Aster.
+        Source: https://github.com/asterdex/api-docs/blob/master/V3(Recommended)/EN/aster-finance-futures-api-v3.md
+        """
+        return self._native_private(
+            "get_builder_user_open_orders",
+            self._native_params(
+                userAddresses=user_addresses,
+                symbol=symbol,
+                page=page,
+                limit=limit,
+            ),
+        )
+
+    def get_builder_user_balances(
+        self,
+        *,
+        user_addresses: str | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+    ) -> Any:  # noqa: ANN401
+        """
+        Query userBalances for users who approved this builder.
+
+        Uses the authenticated builder identity; pagination and eligibility are enforced by Aster.
+        Source: https://github.com/asterdex/api-docs/blob/master/V3(Recommended)/EN/aster-finance-futures-api-v3.md
+        """
+        return self._native_private(
+            "get_builder_user_balances",
+            self._native_params(
+                userAddresses=user_addresses,
+                page=page,
+                limit=limit,
+            ),
+        )
+
+    def get_builder_user_position_risk(
+        self,
+        *,
+        user_addresses: str | None = None,
+        symbol: str | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+    ) -> Any:  # noqa: ANN401
+        """
+        Query userPositionRisk for users who approved this builder.
+
+        Uses the authenticated builder identity; pagination and eligibility are enforced by Aster.
+        Source: https://github.com/asterdex/api-docs/blob/master/V3(Recommended)/EN/aster-finance-futures-api-v3.md
+        """
+        return self._native_private(
+            "get_builder_user_position_risk",
+            self._native_params(
+                userAddresses=user_addresses,
+                symbol=symbol,
+                page=page,
+                limit=limit,
+            ),
+        )
+
+    def get_builder_user_commission_rates(
+        self,
+        *,
+        user_addresses: str | None = None,
+        symbol: str,
+        page: int | None = None,
+        limit: int | None = None,
+    ) -> Any:  # noqa: ANN401
+        """
+        Query userCommissionRates for users who approved this builder.
+
+        Uses the authenticated builder identity; pagination and eligibility are enforced by Aster.
+        Source: https://github.com/asterdex/api-docs/blob/master/V3(Recommended)/EN/aster-finance-futures-api-v3.md
+        """
+        return self._native_private(
+            "get_builder_user_commission_rates",
+            self._native_params(
+                userAddresses=user_addresses,
+                symbol=symbol,
+                page=page,
+                limit=limit,
+            ),
+        )
+
+    def get_builder_user_trades(
+        self,
+        *,
+        user_addresses: str | None = None,
+        start_time: int | None = None,
+        end_time: int | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+    ) -> Any:  # noqa: ANN401
+        """
+        Query userTrades for users who approved this builder.
+
+        Uses the authenticated builder identity; pagination and eligibility are enforced by Aster.
+        Source: https://github.com/asterdex/api-docs/blob/master/V3(Recommended)/EN/aster-finance-futures-api-v3.md
+        """
+        return self._native_private(
+            "get_builder_user_trades",
+            self._native_params(
+                userAddresses=user_addresses,
+                startTime=start_time,
+                endTime=end_time,
+                page=page,
+                limit=limit,
+            ),
+        )
+
+    def get_builder_user_commissions(
+        self,
+        *,
+        user_addresses: str | None = None,
+        start_time: int | None = None,
+        end_time: int | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+    ) -> Any:  # noqa: ANN401
+        """
+        Query the builder fees earned on trades of users under this builder code.
+
+        Covers the same trades as get_builder_user_trades, including privacy-mode users, and
+        returns only the fee fields. The start time cannot be more than 90 days back.
+        Source: https://github.com/asterdex/api-docs/blob/master/V3%28Recommended%29/EN/aster-finance-futures-api-v3.md#get-builder-user-commissions-user_data
+        """
+        return self._native_private(
+            "get_builder_user_commissions",
+            self._native_params(
+                userAddresses=user_addresses,
+                startTime=start_time,
+                endTime=end_time,
+                page=page,
+                limit=limit,
+            ),
+        )
+
+    def get_builder_user_all_orders(
+        self,
+        *,
+        user_addresses: str | None = None,
+        symbol: str | None = None,
+        start_time: int | None = None,
+        end_time: int | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+    ) -> Any:  # noqa: ANN401
+        """
+        Query userAllOrders for users who approved this builder.
+
+        Uses the authenticated builder identity; pagination and eligibility are enforced by Aster.
+        Source: https://github.com/asterdex/api-docs/blob/master/V3(Recommended)/EN/aster-finance-futures-api-v3.md
+        """
+        return self._native_private(
+            "get_builder_user_all_orders",
+            self._native_params(
+                userAddresses=user_addresses,
+                symbol=symbol,
+                startTime=start_time,
+                endTime=end_time,
+                page=page,
+                limit=limit,
+            ),
+        )
+
+    def get_builder_approved_users(
+        self,
+        *,
+        start_time: int | None = None,
+        end_time: int | None = None,
+        page: int | None = None,
+        limit: int | None = None,
+    ) -> Any:  # noqa: ANN401
+        """
+        Query approvedUserList for users who approved this builder.
+
+        Uses the authenticated builder identity; pagination and eligibility are enforced by Aster.
+        Source: https://github.com/asterdex/api-docs/blob/master/V3(Recommended)/EN/aster-finance-futures-api-v3.md
+        """
+        return self._native_private(
+            "get_builder_approved_users",
+            self._native_params(
+                startTime=start_time,
+                endTime=end_time,
+                page=page,
+                limit=limit,
+            ),
+        )

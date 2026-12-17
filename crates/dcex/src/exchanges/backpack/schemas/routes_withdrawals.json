@@ -1,0 +1,37 @@
+[
+  {
+    "name": "create_withdrawal",
+    "path": "/wapi/v1/capital/withdrawals",
+    "instruction": "withdraw",
+    "required": [
+      "address",
+      "blockchain",
+      "quantity",
+      "symbol"
+    ],
+    "strings": [
+      "address",
+      "blockchain",
+      "quantity",
+      "symbol",
+      "clientId",
+      "twoFactorToken"
+    ],
+    "decimals": [
+      "quantity"
+    ],
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "quantity": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "recipient_information": {
+          "type": "object",
+          "description": "For create withdrawal, carries identity, signing, permission, or travel-rule metadata for this operation."
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,71 @@
+[
+  {
+    "name": "get_uta_adl_rank",
+    "path": "/api/v3/position/adlRank",
+    "post": false,
+    "public": false,
+    "fields": [],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "get_uta_strategy_sub_orders",
+    "path": "/api/v3/trade/strategy-sub-orders",
+    "post": false,
+    "public": false,
+    "fields": [
+      "orderId",
+      "limit",
+      "cursor"
+    ],
+    "required": [
+      "orderId"
+    ],
+    "arrays": [],
+    "limit": 100,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "move_uta_positions",
+    "path": "/api/v3/account/move-positions",
+    "post": true,
+    "public": false,
+    "fields": [
+      "fromUid",
+      "toUid",
+      "category",
+      "positionList"
+    ],
+    "required": [
+      "fromUid",
+      "toUid",
+      "category",
+      "positionList"
+    ],
+    "arrays": [],
+    "limit": null,
+    "days": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "positionList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "qty": {
+                "format": "decimal"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]

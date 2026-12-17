@@ -1,0 +1,69 @@
+[
+  {
+    "name": "get_uta_convert_records",
+    "path": "/api/v3/account/convert-records",
+    "post": false,
+    "public": false,
+    "fields": [
+      "fromCoin",
+      "toCoin",
+      "startTime",
+      "endTime",
+      "limit",
+      "cursor"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": 100,
+    "days": 30
+  },
+  {
+    "name": "get_uta_small_assets_history",
+    "path": "/api/v3/convert/small-assets-history",
+    "post": false,
+    "public": false,
+    "fields": [
+      "orderId",
+      "startTime",
+      "endTime",
+      "limit",
+      "cursor",
+      "accountType"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": 100,
+    "days": null
+  },
+  {
+    "name": "get_uta_small_assets",
+    "path": "/api/v3/convert/small-assets",
+    "post": false,
+    "public": false,
+    "fields": [
+      "accountType"
+    ],
+    "required": [],
+    "arrays": [],
+    "limit": null,
+    "days": null
+  },
+  {
+    "name": "convert_uta_small_assets",
+    "path": "/api/v3/convert/small-assets-trade",
+    "post": true,
+    "public": false,
+    "fields": [
+      "fromCoinList",
+      "accountType"
+    ],
+    "required": [
+      "fromCoinList"
+    ],
+    "arrays": [
+      "fromCoinList"
+    ],
+    "limit": null,
+    "days": null
+  }
+]

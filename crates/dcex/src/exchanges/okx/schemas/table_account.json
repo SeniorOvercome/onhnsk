@@ -1,0 +1,429 @@
+[
+  {
+    "name": "set_isolated_mode",
+    "path": "/api/v5/account/set-isolated-mode",
+    "post": true,
+    "public": false,
+    "keys": [
+      "isoMode",
+      "type"
+    ],
+    "required": [
+      "isoMode",
+      "type"
+    ],
+    "bools": [],
+    "schema": null
+  },
+  {
+    "name": "get_account_risk_state",
+    "path": "/api/v5/account/risk-state",
+    "post": false,
+    "public": false,
+    "keys": [],
+    "required": [],
+    "bools": [],
+    "schema": null
+  },
+  {
+    "name": "get_greeks",
+    "path": "/api/v5/account/greeks",
+    "post": false,
+    "public": false,
+    "keys": [
+      "ccy"
+    ],
+    "required": [],
+    "bools": [],
+    "schema": null
+  },
+  {
+    "name": "set_account_level",
+    "path": "/api/v5/account/set-account-level",
+    "post": true,
+    "public": false,
+    "keys": [
+      "acctLv"
+    ],
+    "required": [
+      "acctLv"
+    ],
+    "bools": [],
+    "schema": null
+  },
+  {
+    "name": "get_collateral_assets",
+    "path": "/api/v5/account/collateral-assets",
+    "post": false,
+    "public": false,
+    "keys": [
+      "ccy",
+      "collateralEnabled"
+    ],
+    "required": [],
+    "bools": [
+      "collateralEnabled"
+    ],
+    "schema": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "collateral_enabled": {
+          "type": "boolean",
+          "description": "For get collateral assets, selects whether an asset serves as collateral using a boolean flag."
+        },
+        "collateralEnabled": {
+          "type": "boolean",
+          "description": "For get collateral assets, selects whether an asset serves as collateral using a boolean flag."
+        }
+      }
+    }
+  },
+  {
+    "name": "get_asset_bill_history",
+    "path": "/api/v5/asset/bills-history",
+    "post": false,
+    "public": false,
+    "keys": [
+      "ccy",
+      "type",
+      "thirdPartyType",
+      "clientId",
+      "after",
+      "before",
+      "limit",
+      "pagingType"
+    ],
+    "required": [],
+    "bools": [],
+    "schema": null
+  },
+  {
+    "name": "set_fee_type",
+    "path": "/api/v5/account/set-fee-type",
+    "post": true,
+    "public": false,
+    "keys": [
+      "feeType"
+    ],
+    "required": [
+      "feeType"
+    ],
+    "bools": [],
+    "schema": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "fee_type": {
+          "type": "string",
+          "description": "selects the withdrawal fee treatment using the documented integer enumeration."
+        },
+        "feeType": {
+          "type": "string",
+          "description": "selects the withdrawal fee treatment using the documented integer enumeration."
+        }
+      }
+    }
+  },
+  {
+    "name": "set_risk_offset_amount",
+    "path": "/api/v5/account/set-riskOffset-amt",
+    "post": true,
+    "public": false,
+    "keys": [
+      "ccy",
+      "clSpotInUseAmt"
+    ],
+    "required": [
+      "ccy",
+      "clSpotInUseAmt"
+    ],
+    "bools": [],
+    "schema": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "cl_spot_in_use_amt": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "clSpotInUseAmt": {
+          "type": "string",
+          "format": "decimal"
+        }
+      }
+    }
+  },
+  {
+    "name": "preset_account_level_switch",
+    "path": "/api/v5/account/account-level-switch-preset",
+    "post": true,
+    "public": false,
+    "keys": [
+      "acctLv",
+      "lever",
+      "riskOffsetType"
+    ],
+    "required": [
+      "acctLv"
+    ],
+    "bools": [],
+    "schema": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "lever": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "riskOffsetType": {
+          "type": "string",
+          "description": "Portfolio-margin risk offset mode; one of the documented values 1 to 4."
+        },
+        "risk_offset_type": {
+          "type": "string",
+          "description": "Portfolio-margin risk offset mode; one of the documented values 1 to 4."
+        }
+      }
+    }
+  },
+  {
+    "name": "precheck_account_level_switch",
+    "path": "/api/v5/account/set-account-switch-precheck",
+    "post": false,
+    "public": false,
+    "keys": [
+      "acctLv"
+    ],
+    "required": [
+      "acctLv"
+    ],
+    "bools": [],
+    "schema": null
+  },
+  {
+    "name": "activate_account_feature",
+    "path": "/api/v5/account/activate-feature",
+    "post": true,
+    "public": false,
+    "keys": [
+      "feature"
+    ],
+    "required": [
+      "feature"
+    ],
+    "bools": [],
+    "schema": null
+  },
+  {
+    "name": "set_collateral_assets",
+    "path": "/api/v5/account/set-collateral-assets",
+    "post": true,
+    "public": false,
+    "keys": [
+      "type",
+      "collateralEnabled",
+      "ccyList"
+    ],
+    "required": [
+      "type",
+      "collateralEnabled"
+    ],
+    "bools": [
+      "collateralEnabled"
+    ],
+    "schema": null,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "collateral_enabled": {
+          "type": "boolean",
+          "description": "For set collateral assets, selects whether an asset serves as collateral using a boolean flag."
+        },
+        "collateralEnabled": {
+          "type": "boolean",
+          "description": "For set collateral assets, selects whether an asset serves as collateral using a boolean flag."
+        }
+      }
+    }
+  },
+  {
+    "name": "set_trading_config",
+    "path": "/api/v5/account/set-trading-config",
+    "post": true,
+    "public": false,
+    "keys": [
+      "type",
+      "stgyType"
+    ],
+    "required": [
+      "type"
+    ],
+    "bools": [],
+    "schema": null
+  },
+  {
+    "name": "precheck_delta_neutral",
+    "path": "/api/v5/account/precheck-set-delta-neutral",
+    "post": false,
+    "public": false,
+    "keys": [
+      "stgyType"
+    ],
+    "required": [
+      "stgyType"
+    ],
+    "bools": [],
+    "schema": null
+  },
+  {
+    "name": "get_bill_types",
+    "path": "/api/v5/account/subtypes",
+    "post": false,
+    "public": false,
+    "keys": [
+      "type"
+    ],
+    "required": [],
+    "bools": [],
+    "schema": "{\"type\":\"object\",\"properties\":{\"type\":{\"type\":\"string\"}},\"required\":[]}"
+  },
+  {
+    "name": "adjust_demo_balance",
+    "path": "/api/v5/account/demo-adjust-balance",
+    "post": true,
+    "public": false,
+    "keys": [
+      "type",
+      "adjustments"
+    ],
+    "required": [
+      "type",
+      "adjustments"
+    ],
+    "bools": [],
+    "schema": "{\"type\":\"object\",\"properties\":{\"type\":{\"type\":\"string\"},\"adjustments\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"ccy\":{\"type\":\"string\"},\"amt\":{\"type\":\"string\"}},\"required\":[\"ccy\",\"amt\"]}}},\"required\":[\"type\",\"adjustments\"]}",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "amt": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "adjustments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "amt": {
+                "format": "decimal"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "get_non_tradable_assets",
+    "path": "/api/v5/asset/non-tradable-assets",
+    "post": false,
+    "public": false,
+    "keys": [
+      "ccy"
+    ],
+    "required": [],
+    "bools": [],
+    "schema": "{\"type\":\"object\",\"properties\":{\"ccy\":{\"type\":\"string\"}},\"required\":[]}"
+  },
+  {
+    "name": "get_finance_stable_rewards_product_info",
+    "path": "/api/v5/finance/stable-rewards/product-info",
+    "post": false,
+    "public": false,
+    "keys": [
+      "ccy"
+    ],
+    "required": [
+      "ccy"
+    ],
+    "bools": [],
+    "schema": "{\"type\":\"object\",\"properties\":{\"ccy\":{\"type\":\"string\",\"description\":\"Stablecoin, e.g. USDG\"}},\"required\":[\"ccy\"]}"
+  },
+  {
+    "name": "get_finance_stable_rewards_balance",
+    "path": "/api/v5/finance/stable-rewards/balance",
+    "post": false,
+    "public": false,
+    "keys": [
+      "ccy"
+    ],
+    "required": [],
+    "bools": [],
+    "schema": "{\"type\":\"object\",\"properties\":{\"ccy\":{\"type\":\"string\",\"description\":\"Stablecoin, e.g. USDG Returns all supported stablecoins if not specified\"}},\"required\":[]}"
+  },
+  {
+    "name": "get_finance_stable_rewards_apy_history",
+    "path": "/api/v5/finance/stable-rewards/apy-history",
+    "post": false,
+    "public": false,
+    "keys": [
+      "ccy",
+      "days"
+    ],
+    "required": [
+      "ccy"
+    ],
+    "bools": [],
+    "schema": "{\"type\":\"object\",\"properties\":{\"ccy\":{\"type\":\"string\",\"description\":\"Stablecoin, e.g. USDG\"},\"days\":{\"type\":\"string\",\"description\":\"Number of historical days to return. The default is 100 . The maximum is 100\"}},\"required\":[\"ccy\"]}"
+  },
+  {
+    "name": "get_travel_rule_locked_deposits",
+    "path": "/api/v5/asset/travel-rule/get-locked",
+    "post": false,
+    "public": false,
+    "keys": [],
+    "required": [],
+    "bools": [],
+    "schema": "{\"type\":\"object\",\"properties\":{},\"required\":[]}"
+  },
+  {
+    "name": "unlock_travel_rule_deposit",
+    "path": "/api/v5/asset/travel-rule/unlock",
+    "post": true,
+    "public": false,
+    "keys": [
+      "depId",
+      "questionnaire"
+    ],
+    "required": [
+      "depId",
+      "questionnaire"
+    ],
+    "bools": [],
+    "schema": "{\"type\":\"object\",\"properties\":{\"depId\":{\"type\":\"string\"},\"questionnaire\":{\"type\":\"object\",\"properties\":{\"personType\":{\"type\":\"string\",\"enum\":[\"1\",\"2\"]},\"walletType\":{\"type\":\"string\",\"enum\":[\"exchange\",\"private\"]},\"exchId\":{\"type\":\"string\"},\"exchName\":{\"type\":\"string\"},\"origFirstName\":{\"type\":\"string\"},\"origLastName\":{\"type\":\"string\"},\"origCompanyName\":{\"type\":\"string\"},\"origCountry\":{\"type\":\"string\"},\"origGeoAddress\":{\"type\":\"string\"},\"origDob\":{\"type\":\"string\"},\"origPob\":{\"type\":\"string\"},\"origNationality\":{\"type\":\"string\"},\"origCompanyType\":{\"type\":\"string\"},\"brazilClassificationCode\":{\"type\":\"string\"}},\"required\":[\"personType\",\"walletType\"]}},\"required\":[\"depId\",\"questionnaire\"]}"
+  },
+  {
+    "name": "get_auto_earn_info",
+    "path": "/api/v5/account/auto-earn-info",
+    "post": false,
+    "public": false,
+    "keys": [
+      "ccy",
+      "earnType"
+    ],
+    "required": [],
+    "bools": [],
+    "schema": "{\"type\":\"object\",\"properties\":{\"ccy\":{\"type\":\"string\"},\"earnType\":{\"type\":\"string\",\"enum\":[\"0\",\"1\"]}},\"required\":[]}"
+  },
+  {
+    "name": "get_liquidity_booster_budget",
+    "path": "/api/v5/account/liquidity-booster-budget",
+    "post": false,
+    "public": false,
+    "keys": [],
+    "required": [],
+    "bools": [],
+    "schema": "{\"type\":\"object\",\"properties\":{},\"required\":[]}"
+  }
+]

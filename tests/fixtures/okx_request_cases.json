@@ -1,0 +1,708 @@
+[
+  {
+    "name": "reset_mmp",
+    "method": "POST",
+    "path": "/api/v5/account/mmp-reset",
+    "kwargs": {
+      "inst_type": "OPTION",
+      "inst_family": "BTC-USD"
+    },
+    "wire": {
+      "instType": "OPTION",
+      "instFamily": "BTC-USD"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#trading-account-rest-api-reset-mmp-status"
+  },
+  {
+    "name": "set_mmp_config",
+    "method": "POST",
+    "path": "/api/v5/account/mmp-config",
+    "kwargs": {
+      "inst_family": "BTC-USD",
+      "time_interval": "1000",
+      "frozen_interval": "0",
+      "qty_limit": "2"
+    },
+    "wire": {
+      "instFamily": "BTC-USD",
+      "timeInterval": "1000",
+      "frozenInterval": "0",
+      "qtyLimit": "2"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-mmp"
+  },
+  {
+    "name": "get_mmp_config",
+    "method": "GET",
+    "path": "/api/v5/account/mmp-config",
+    "kwargs": {
+      "inst_family": "BTC-USD"
+    },
+    "wire": {
+      "instFamily": "BTC-USD"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-mmp-config"
+  },
+  {
+    "name": "mass_cancel_options_orders",
+    "method": "POST",
+    "path": "/api/v5/trade/mass-cancel",
+    "kwargs": {
+      "inst_type": "OPTION",
+      "inst_family": "BTC-USD",
+      "lock_interval": "1000"
+    },
+    "wire": {
+      "instType": "OPTION",
+      "instFamily": "BTC-USD",
+      "lockInterval": "1000"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-mass-cancel-order"
+  },
+  {
+    "name": "create_rfq_quote",
+    "method": "POST",
+    "path": "/api/v5/rfq/create-quote",
+    "kwargs": {
+      "rfq_id": "rfq1",
+      "cl_quote_id": "clientquote1",
+      "tag": "fixture",
+      "anonymous": false,
+      "quote_side": "buy",
+      "expires_in": "60",
+      "legs": [
+        {
+          "instId": "BTC-USDT",
+          "tdMode": "cash",
+          "sz": "1.000000000000000001",
+          "px": "100",
+          "side": "buy"
+        }
+      ]
+    },
+    "wire": {
+      "rfqId": "rfq1",
+      "clQuoteId": "clientquote1",
+      "tag": "fixture",
+      "anonymous": false,
+      "quoteSide": "buy",
+      "expiresIn": "60",
+      "legs": [
+        {
+          "instId": "BTC-USDT",
+          "tdMode": "cash",
+          "sz": "1.000000000000000001",
+          "px": "100",
+          "side": "buy"
+        }
+      ]
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-create-quote"
+  },
+  {
+    "name": "cancel_rfq_quote",
+    "method": "POST",
+    "path": "/api/v5/rfq/cancel-quote",
+    "kwargs": {
+      "quote_id": "quote1",
+      "cl_quote_id": "clientquote1",
+      "rfq_id": "rfq1"
+    },
+    "wire": {
+      "quoteId": "quote1",
+      "clQuoteId": "clientquote1",
+      "rfqId": "rfq1"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-cancel-quote"
+  },
+  {
+    "name": "get_rfq_maker_instrument_settings",
+    "method": "GET",
+    "path": "/api/v5/rfq/maker-instrument-settings",
+    "kwargs": {},
+    "wire": {},
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-get-quote-products"
+  },
+  {
+    "name": "set_rfq_maker_instrument_settings",
+    "method": "POST",
+    "path": "/api/v5/rfq/maker-instrument-settings",
+    "kwargs": {
+      "inst_type": "OPTION",
+      "include_all": false,
+      "data": [
+        {
+          "instFamily": "BTC-USD",
+          "maxBlockSz": "2",
+          "makerPxBand": "1"
+        }
+      ]
+    },
+    "wire": {
+      "instType": "OPTION",
+      "includeAll": false,
+      "data": [
+        {
+          "instFamily": "BTC-USD",
+          "maxBlockSz": "2",
+          "makerPxBand": "1"
+        }
+      ]
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-set-quote-products"
+  },
+  {
+    "name": "reset_rfq_mmp",
+    "method": "POST",
+    "path": "/api/v5/rfq/mmp-reset",
+    "kwargs": {},
+    "wire": {},
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-reset-mmp-status"
+  },
+  {
+    "name": "set_rfq_mmp_config",
+    "method": "POST",
+    "path": "/api/v5/rfq/mmp-config",
+    "kwargs": {
+      "time_interval": "1000",
+      "frozen_interval": "0",
+      "count_limit": "3"
+    },
+    "wire": {
+      "timeInterval": "1000",
+      "frozenInterval": "0",
+      "countLimit": "3"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-set-mmp"
+  },
+  {
+    "name": "get_rfq_mmp_config",
+    "method": "GET",
+    "path": "/api/v5/rfq/mmp-config",
+    "kwargs": {},
+    "wire": {},
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-get-mmp-config"
+  },
+  {
+    "name": "cancel_rfq_batch_quotes",
+    "method": "POST",
+    "path": "/api/v5/rfq/cancel-batch-quotes",
+    "kwargs": {
+      "quote_ids": [
+        "quote1"
+      ],
+      "cl_quote_ids": [
+        "clientquote1"
+      ]
+    },
+    "wire": {
+      "quoteIds": [
+        "quote1"
+      ],
+      "clQuoteIds": [
+        "clientquote1"
+      ]
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-cancel-multiple-quotes"
+  },
+  {
+    "name": "cancel_all_rfq_quotes",
+    "method": "POST",
+    "path": "/api/v5/rfq/cancel-all-quotes",
+    "kwargs": {},
+    "wire": {},
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-cancel-all-quotes"
+  },
+  {
+    "name": "set_rfq_cancel_all_after",
+    "method": "POST",
+    "path": "/api/v5/rfq/cancel-all-after",
+    "kwargs": {
+      "time_out": "60"
+    },
+    "wire": {
+      "timeOut": "60"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-cancel-all-after"
+  },
+  {
+    "name": "get_mm_instrument_types",
+    "method": "GET",
+    "path": "/api/v5/public/mm-instrument-types",
+    "kwargs": {
+      "inst_type": "SWAP",
+      "inst_id": "BTC-USDT-SWAP"
+    },
+    "wire": {
+      "instType": "SWAP",
+      "instId": "BTC-USDT-SWAP"
+    },
+    "public": true,
+    "official_source": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-mm-instrument-types"
+  },
+  {
+    "name": "create_withdrawal",
+    "method": "POST",
+    "path": "/api/v5/asset/withdrawal",
+    "kwargs": {
+      "ccy": "USDT",
+      "amt": "1.01",
+      "dest": "4",
+      "to_addr": "offline-address",
+      "to_addr_type": "1",
+      "chain": "USDT-ERC20",
+      "area_code": "886",
+      "rcvr_info": {
+        "walletType": "exchange",
+        "exchId": "0",
+        "rcvrFirstName": "Offline",
+        "rcvrLastName": "Test"
+      },
+      "client_id": "offline1"
+    },
+    "wire": {
+      "ccy": "USDT",
+      "amt": "1.01",
+      "dest": "4",
+      "toAddr": "offline-address",
+      "toAddrType": "1",
+      "chain": "USDT-ERC20",
+      "areaCode": "886",
+      "rcvrInfo": {
+        "walletType": "exchange",
+        "exchId": "0",
+        "rcvrFirstName": "Offline",
+        "rcvrLastName": "Test"
+      },
+      "clientId": "offline1"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#funding-account-rest-api-withdrawal"
+  },
+  {
+    "name": "cancel_withdrawal",
+    "method": "POST",
+    "path": "/api/v5/asset/cancel-withdrawal",
+    "kwargs": {
+      "wd_id": "withdraw1"
+    },
+    "wire": {
+      "wdId": "withdraw1"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#funding-account-rest-api-cancel-withdrawal"
+  },
+  {
+    "name": "create_fiat_withdrawal",
+    "method": "POST",
+    "path": "/api/v5/fiat/create-withdrawal",
+    "kwargs": {
+      "payment_acct_id": "payment1",
+      "ccy": "EUR",
+      "amt": "1.01",
+      "payment_method": "SEPA",
+      "client_id": "offline1"
+    },
+    "wire": {
+      "paymentAcctId": "payment1",
+      "ccy": "EUR",
+      "amt": "1.01",
+      "paymentMethod": "SEPA",
+      "clientId": "offline1"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#funding-account-rest-api-create-withdrawal-order"
+  },
+  {
+    "name": "cancel_fiat_withdrawal",
+    "method": "POST",
+    "path": "/api/v5/fiat/cancel-withdrawal",
+    "kwargs": {
+      "ord_id": "order1"
+    },
+    "wire": {
+      "ordId": "order1"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#funding-account-rest-api-cancel-withdrawal-order"
+  },
+  {
+    "name": "get_affiliate_performance_summary",
+    "method": "GET",
+    "path": "/api/v5/affiliate/performance/summary",
+    "kwargs": {
+      "period_type": "custom",
+      "begin": "1700000000000",
+      "end": "1700000001000"
+    },
+    "wire": {
+      "periodType": "custom",
+      "begin": "1700000000000",
+      "end": "1700000001000"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-performance-summary"
+  },
+  {
+    "name": "get_affiliate_invitee_detail",
+    "method": "GET",
+    "path": "/api/v5/affiliate/invitee/detail",
+    "kwargs": {
+      "uid": "123",
+      "period_type": "this_month"
+    },
+    "wire": {
+      "uid": "123",
+      "periodType": "this_month"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-the-invitee-39-s-detail"
+  },
+  {
+    "name": "get_affiliate_invitee_list",
+    "method": "GET",
+    "path": "/api/v5/affiliate/invitee/list",
+    "kwargs": {
+      "page": "1",
+      "limit": "1000",
+      "period_type": "custom",
+      "begin": "1700000000000",
+      "end": "1700000001000",
+      "commission_category": "SPOT",
+      "order_by": "cTime",
+      "order_dir": "desc",
+      "kyc_status": "verified",
+      "sub_affiliate_uid": "456",
+      "uid": "123",
+      "join_time_begin": "1700000000000",
+      "join_time_end": "1700000001000"
+    },
+    "wire": {
+      "page": "1",
+      "limit": "1000",
+      "periodType": "custom",
+      "begin": "1700000000000",
+      "end": "1700000001000",
+      "commissionCategory": "SPOT",
+      "orderBy": "cTime",
+      "orderDir": "desc",
+      "kycStatus": "verified",
+      "subAffiliateUid": "456",
+      "uid": "123",
+      "joinTimeBegin": "1700000000000",
+      "joinTimeEnd": "1700000001000"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-invitee-list"
+  },
+  {
+    "name": "get_affiliate_invitee_relation",
+    "method": "GET",
+    "path": "/api/v5/affiliate/invitee/relation",
+    "kwargs": {
+      "uid": "855082962927686909"
+    },
+    "wire": {
+      "uid": "855082962927686909"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-invitee-relation"
+  },
+  {
+    "name": "get_affiliate_links",
+    "method": "GET",
+    "path": "/api/v5/affiliate/link/list",
+    "kwargs": {
+      "page": "1",
+      "limit": "10",
+      "link_type": "standard",
+      "link_status": "normal"
+    },
+    "wire": {
+      "page": "1",
+      "limit": "10",
+      "linkType": "standard",
+      "linkStatus": "normal"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-link-list"
+  },
+  {
+    "name": "get_affiliate_co_inviters",
+    "method": "GET",
+    "path": "/api/v5/affiliate/co-inviter/list",
+    "kwargs": {
+      "page": "1",
+      "limit": "10",
+      "link_status": "normal"
+    },
+    "wire": {
+      "page": "1",
+      "limit": "10",
+      "linkStatus": "normal"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-co-inviter-link-list"
+  },
+  {
+    "name": "get_sub_affiliates",
+    "method": "GET",
+    "path": "/api/v5/affiliate/sub-affiliate/list",
+    "kwargs": {
+      "page": "1",
+      "limit": "10",
+      "keyword": "123",
+      "commission_category": "SPOT",
+      "order_by": "cTime",
+      "order_dir": "desc"
+    },
+    "wire": {
+      "page": "1",
+      "limit": "10",
+      "keyword": "123",
+      "commissionCategory": "SPOT",
+      "orderBy": "cTime",
+      "orderDir": "desc"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#affiliate-rest-api-get-sub-affiliate-list"
+  },
+  {
+    "name": "get_glp_v2_overview",
+    "method": "GET",
+    "path": "/api/v5/users/glp/v2/overview",
+    "kwargs": {},
+    "wire": {},
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-get-glp-v2-overview"
+  },
+  {
+    "name": "get_glp_v2_assessment_details",
+    "method": "GET",
+    "path": "/api/v5/users/glp/v2/details",
+    "kwargs": {
+      "biz_id": "16"
+    },
+    "wire": {
+      "bizId": "16"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-get-glp-v2-assessment-details"
+  },
+  {
+    "name": "get_glp_v2_performance_history",
+    "method": "GET",
+    "path": "/api/v5/users/glp/v2/history/performance",
+    "kwargs": {
+      "biz_id": "19"
+    },
+    "wire": {
+      "bizId": "19"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-get-glp-v2-performance-history"
+  },
+  {
+    "name": "get_corporate_actions",
+    "method": "GET",
+    "path": "/api/v5/public/corporate-actions",
+    "kwargs": {
+      "ticker": "AAPL",
+      "limit": "20",
+      "after": "CA20261112AAPL002",
+      "before": "CA20261112AAPL001"
+    },
+    "wire": {
+      "ticker": "AAPL",
+      "limit": "20",
+      "after": "CA20261112AAPL002",
+      "before": "CA20261112AAPL001"
+    },
+    "public": true,
+    "official_source": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-corporate-actions"
+  },
+  {
+    "name": "get_glp_c_instruments",
+    "method": "GET",
+    "path": "/api/v5/users/glp-c/instruments",
+    "kwargs": {
+      "inst_type": "SPOT",
+      "page": 1,
+      "page_size": 50,
+      "filter_type": 2,
+      "inst_id": "BTC-USDT"
+    },
+    "wire": {
+      "instType": "SPOT",
+      "page": "1",
+      "pageSize": "50",
+      "filterType": "2",
+      "instId": "BTC-USDT"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#global-liquidity-program-glp-c-get-glp-c-eligible-instruments"
+  },
+  {
+    "name": "enroll_glp_c_instruments",
+    "method": "POST",
+    "path": "/api/v5/users/glp-c/enroll-instruments",
+    "kwargs": {
+      "insts_to_enroll": [
+        {
+          "instType": "PERP",
+          "instId": "BTC-USDT-SWAP"
+        }
+      ]
+    },
+    "wire": {
+      "instsToEnroll": [
+        {
+          "instType": "PERP",
+          "instId": "BTC-USDT-SWAP"
+        }
+      ]
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#global-liquidity-program-glp-c-post-enroll-glp-c-instruments"
+  },
+  {
+    "name": "get_glp_c_enrollment_stats",
+    "method": "GET",
+    "path": "/api/v5/users/glp-c/enroll/stats",
+    "kwargs": {
+      "inst_type": "PERP"
+    },
+    "wire": {
+      "instType": "PERP"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#global-liquidity-program-glp-c-get-glp-c-enrollment-statistics"
+  },
+  {
+    "name": "get_glp_c_minute_assessment",
+    "method": "GET",
+    "path": "/api/v5/users/glp-c/quote-assessment/minute",
+    "kwargs": {
+      "begin_ts": 1700000000000,
+      "end_ts": 1700000060000,
+      "inst_id": "BTC-USDT-SWAP",
+      "inst_type": "PERP"
+    },
+    "wire": {
+      "instType": "PERP",
+      "instId": "BTC-USDT-SWAP",
+      "beginTs": "1700000000000",
+      "endTs": "1700000060000"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#global-liquidity-program-glp-c-get-glp-c-minute-assessment"
+  },
+  {
+    "name": "get_glp_c_hourly_instrument_assessment",
+    "method": "GET",
+    "path": "/api/v5/users/glp-c/quote-assessment/hour/instrument",
+    "kwargs": {
+      "begin_ts": 1700000000000,
+      "end_ts": 1700003600000,
+      "inst_id_code": "10459"
+    },
+    "wire": {
+      "instIdCode": "10459",
+      "beginTs": "1700000000000",
+      "endTs": "1700003600000"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#global-liquidity-program-glp-c-get-glp-c-hourly-instrument-assessment"
+  },
+  {
+    "name": "get_glp_c_hourly_assessment_summary",
+    "method": "GET",
+    "path": "/api/v5/users/glp-c/quote-assessment/hour/summary",
+    "kwargs": {
+      "begin_ts": 1700000000000,
+      "end_ts": 1700003600000
+    },
+    "wire": {
+      "beginTs": "1700000000000",
+      "endTs": "1700003600000"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#global-liquidity-program-glp-c-get-glp-c-hourly-assessment-summary"
+  },
+  {
+    "name": "get_travel_rule_locked_deposits",
+    "method": "GET",
+    "path": "/api/v5/asset/travel-rule/get-locked",
+    "kwargs": {},
+    "wire": {},
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#funding-account-rest-api-get-locked-travel-rule-deposits"
+  },
+  {
+    "name": "unlock_travel_rule_deposit",
+    "method": "POST",
+    "path": "/api/v5/asset/travel-rule/unlock",
+    "kwargs": {
+      "dep_id": "1234567890",
+      "questionnaire": {
+        "personType": "2",
+        "walletType": "exchange",
+        "exchId": "0",
+        "exchName": "Example Exchange",
+        "origFirstName": "Alex",
+        "origLastName": "Chen"
+      }
+    },
+    "wire": {
+      "depId": "1234567890",
+      "questionnaire": {
+        "personType": "2",
+        "walletType": "exchange",
+        "exchId": "0",
+        "exchName": "Example Exchange",
+        "origFirstName": "Alex",
+        "origLastName": "Chen"
+      }
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#funding-account-rest-api-unlock-travel-rule-deposit"
+  },
+  {
+    "name": "get_auto_earn_info",
+    "method": "GET",
+    "path": "/api/v5/account/auto-earn-info",
+    "kwargs": {
+      "ccy": "USDG",
+      "earnType": "1"
+    },
+    "wire": {
+      "ccy": "USDG",
+      "earnType": "1"
+    },
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-auto-earn-info"
+  },
+  {
+    "name": "get_liquidity_booster_budget",
+    "method": "GET",
+    "path": "/api/v5/account/liquidity-booster-budget",
+    "kwargs": {},
+    "wire": {},
+    "public": false,
+    "official_source": "https://www.okx.com/docs-v5/en/#trading-account-rest-api-get-liquidity-booster-budget"
+  }
+]

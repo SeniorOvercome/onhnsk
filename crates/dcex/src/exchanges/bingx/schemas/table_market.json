@@ -1,0 +1,84 @@
+[
+  {
+    "name": "get_spot_historical_kline",
+    "path": "/openApi/spot/v2/quote/historicalKlines",
+    "verb": "GET",
+    "public": true,
+    "fields": [
+      "product_symbol",
+      "interval",
+      "startTime",
+      "endTime",
+      "limit"
+    ],
+    "required": [
+      "product_symbol",
+      "interval"
+    ],
+    "integers": [
+      "startTime",
+      "endTime",
+      "limit"
+    ]
+  },
+  {
+    "name": "get_swap_server_time",
+    "path": "/openApi/swap/v2/server/time",
+    "verb": "GET",
+    "public": true,
+    "fields": [],
+    "required": [],
+    "integers": []
+  },
+  {
+    "name": "get_swap_price_ticker",
+    "path": "/openApi/swap/v1/ticker/price",
+    "verb": "GET",
+    "public": true,
+    "fields": [
+      "product_symbol",
+      "recvWindow"
+    ],
+    "required": [],
+    "integers": [
+      "recvWindow"
+    ]
+  },
+  {
+    "name": "get_spot_historical_trades",
+    "path": "/openApi/spot/v2/quote/historicalTrades",
+    "verb": "GET",
+    "public": true,
+    "fields": [
+      "product_symbol",
+      "limit",
+      "fromId"
+    ],
+    "required": [
+      "product_symbol"
+    ],
+    "integers": [
+      "limit"
+    ]
+  },
+  {
+    "name": "get_swap_historical_trades",
+    "path": "/openApi/swap/v1/market/historicalTrades",
+    "verb": "GET",
+    "public": true,
+    "fields": [
+      "product_symbol",
+      "fromId",
+      "limit",
+      "recvWindow"
+    ],
+    "required": [
+      "product_symbol"
+    ],
+    "integers": [
+      "fromId",
+      "limit",
+      "recvWindow"
+    ]
+  }
+]

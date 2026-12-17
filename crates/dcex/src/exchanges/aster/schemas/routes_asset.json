@@ -1,0 +1,41 @@
+[
+  {
+    "name": "trigger_futures_asset_exchange",
+    "path": "/fapi/v3/assetExchange",
+    "method": "HttpMethod::Post",
+    "is_public": false,
+    "presigned": false,
+    "fields": [],
+    "required": []
+  },
+  {
+    "name": "get_asset_migration_history",
+    "path": "/fapi/v3/asset/migrateUser/history",
+    "method": "HttpMethod::Get",
+    "is_public": false,
+    "presigned": false,
+    "fields": [
+      "batchId"
+    ],
+    "required": [
+      "batchId"
+    ]
+  },
+  {
+    "name": "migrate_user_assets_signed",
+    "path": "/fapi/v3/asset/migrateUser",
+    "method": "HttpMethod::Post",
+    "is_public": false,
+    "presigned": true,
+    "fields": [
+      "user",
+      "nonce",
+      "signature"
+    ],
+    "required": [
+      "user",
+      "nonce",
+      "signature"
+    ]
+  }
+]

@@ -1,0 +1,214 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+"""Bitget asynchronous HTTP manager."""
+
+import json
+import logging
+from dataclasses import dataclass, field
+from typing import Any, Literal, Self, cast
+from urllib.parse import parse_qsl, urlencode
+
+from dcex._input_codec import normalize_params
+
+from ..._native_http import NativeResponse, load_native, native_body_text, request_native_json_async
+from ...base.http_manager import BaseHTTPManager
+from ...utils.common import Common
+from ...utils.errors import FailedRequestError, api_error_from_body, api_error_message
+from ...utils.helpers import generate_timestamp
+from ..product_table.manager import ProductTableManager
+
+_native = load_native()
+
+
+def _format_value(value: object) -> str:
+    if isinstance(value, bool):
+        return str(value).lower()
+    return str(value)
+
+
+def _filtered_query(query: dict[str, Any] | list[dict[str, Any]] | None) -> dict[str, Any] | list:
+    if isinstance(query, list):
+        return [
+            {key: value for key, value in item.items() if value is not None}
+            if isinstance(item, dict)
+            else item
+            for item in query
+        ]
+    return {key: value for key, value in (query or {}).items() if value is not None}
+
+
+def _encoded_query(query: dict[str, Any]) -> str:
+    return urlencode({key: _format_value(value) for key, value in query.items()}, doseq=True)
+
+
+def _json_body(query: dict[str, Any] | list) -> str:
+    return json.dumps(query, separators=(",", ":"), ensure_ascii=False) if query else ""
+
+
+@dataclass
+class HTTPManager(BaseHTTPManager):
+    """HTTP manager for Bitget REST APIs."""
+
+    EXCHANGE = Common.BITGET
+
+    base_url: str = field(default="https://api.bitget.com")
+    api_key: str | None = field(default=None, repr=False)
+    api_secret: str | None = field(default=None, repr=False)
+    passphrase: str | None = field(default=None, repr=False)
+    timeout: int = field(default=10)
+    logger: logging.Logger | None = field(default=None)
+    ptm: ProductTableManager = field(init=False)
+    preload_product_table: bool = field(default=True)
+    _native_client: Any | None = field(default=None, init=False, repr=False)
+
+    async def async_init(self) -> Self:
+        """Initialize async HTTP manager."""
+        self._logger = self._setup_logger(self.logger)
+        if self.preload_product_table:
+            self.ptm = await ProductTableManager.get_instance(Common.BITGET)
+        native_client_type = _native.BitgetHttpClient
+        if self._native_client is None:
+            self._native_client = native_client_type(
+                api_key=self.api_key,
+                api_secret=self.api_secret,
+                passphrase=self.passphrase,
+                timeout=self.timeout,
+                base_url=self.base_url,
+            )
+        if self.preload_product_table and self._native_client is not None:
+            self._native_client.set_product_table(self.ptm._native_table)
+        return self
+
+    def _uses_native_transport(self) -> bool:
+        if self._native_client is None:
+            raise RuntimeError(
+                "The dcex native extension is required; Python HTTP fallback has been removed."
+            )
+        return True
+
+    async def _native_private(
+        self,
+        method_name: str,
+        params: list[tuple[str, str]],
+    ) -> Any:  # noqa: ANN401
+        """Call a Rust-backed Bitget private method and decode its JSON body."""
+        if self._native_client is None:
+            raise RuntimeError("Bitget native client is required for private methods.")
+        try:
+            response, data = await request_native_json_async(
+                self._native_client,
+                "private_request",
+                method_name,
+                params,
+            )
+        except RuntimeError as exc:
+            status_code, resp_headers = self._exception_response_details(exc)
+            raise FailedRequestError(
+                request=f"BITGET {method_name} | Params: {params}",
+                message=str(exc),
+                status_code=status_code,
+                time=str(generate_timestamp(iso_format=True)),
+                resp_headers=resp_headers,
+                response_data=getattr(exc, "response_data", None),
+            ) from exc
+        self._store_response_headers(response)
+        return data
+
+    @staticmethod
+    def _native_params(**kwargs: object) -> list[tuple[str, str]]:
+        """Convert optional Python arguments into native string pairs."""
+        kwargs = normalize_params(kwargs)
+        params: list[tuple[str, str]] = []
+        for key, value in kwargs.items():
+            if value is None:
+                continue
+            enum_value = getattr(value, "value", None)
+            if enum_value is not None:
+                value = enum_value
+            if isinstance(value, bool):
+                value = str(value).lower()
+            elif isinstance(value, (list, dict)):
+                value = json.dumps(value, separators=(",", ":"), ensure_ascii=False)
+            params.append((key, str(value)))
+        return params
+
+    async def _request(
+        self,
+        method: Literal["GET", "POST", "PUT", "DELETE"],
+        path: str,
+        query: dict[str, Any] | list[dict[str, Any]] | None = None,
+        signed: bool = True,
+    ) -> dict[str, Any]:
+        """Make an HTTP request to Bitget REST APIs."""
+        if self._native_client is None:
+            await self.async_init()
+
+        request_path = str(path)
+        filtered_query = _filtered_query(query)
+        query_string = (
+            _encoded_query(filtered_query)
+            if method.upper() == "GET" and isinstance(filtered_query, dict)
+            else ""
+        )
+        body = _json_body(filtered_query) if method.upper() != "GET" else ""
+        url = f"{self.base_url}{request_path}"
+        if query_string:
+            url = f"{url}?{query_string}"
+
+        try:
+            self._log_request(method, url)
+            self._uses_native_transport()
+            if signed and not (self.api_key and self.api_secret and self.passphrase):
+                raise ValueError(
+                    "Signed Bitget requests require api_key, api_secret, and passphrase."
+                )
+            params = parse_qsl(query_string, keep_blank_values=True) if query_string else []
+            status, response_headers, response_body = await cast(
+                Any,
+                self._native_client,
+            ).request_raw_json_async(
+                method,
+                request_path,
+                params,
+                body.encode() if body else None,
+                signed,
+            )
+            response = NativeResponse(status, dict(response_headers))
+        except RuntimeError as exc:
+            status_code, resp_headers = self._exception_response_details(exc)
+            raise FailedRequestError(
+                request=f"{method.upper()} {url} | Body: {query}",
+                message=str(exc),
+                status_code=status_code,
+                time=str(generate_timestamp(iso_format=True)),
+                resp_headers=resp_headers,
+            ) from exc
+        else:
+            self._store_response_headers(response)
+            data = response_body
+            if data.get("code") != "00000":
+                code = data.get("code")
+                message = data.get("msg") or data.get("message") or ""
+                raise FailedRequestError(
+                    request=f"{method.upper()} {url} | Body: {query}",
+                    message=api_error_message("Bitget", response.status_code, code, message),
+                    status_code=response.status_code,
+                    time=str(generate_timestamp(iso_format=True)),
+                    resp_headers=dict(response.headers),
+                )
+
+            if response.status_code // 100 != 2:
+                raise FailedRequestError(
+                    request=f"{method.upper()} {url} | Body: {query}",
+                    message=api_error_from_body(
+                        "Bitget", response.status_code, native_body_text(data)
+                    ),
+                    status_code=response.status_code,
+                    time=str(generate_timestamp(iso_format=True)),
+                    resp_headers=dict(response.headers),
+                )
+
+            return data
+
+    async def close(self) -> None:
+        """Release native HTTP resources held by the Rust extension."""
+        self._native_client = None

@@ -1,0 +1,3972 @@
+[
+  {
+    "source": {
+      "exchange": "aster",
+      "http_method": "GET",
+      "path": "/fapi/v3/leverageBracket",
+      "host": "fapi",
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "aster",
+        "http_method": "GET",
+        "path": "/fapi/v3/leverageBrackets",
+        "host": "fapi",
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://github.com/asterdex/api-docs/blob/master/V3%28Recommended%29/EN/aster-finance-futures-api-v3.md#notional-and-leverage-brackets-user_data"
+  },
+  {
+    "source": {
+      "exchange": "hyperliquid",
+      "http_method": "POST",
+      "path": "/exchange",
+      "host": null,
+      "channel": null,
+      "actions": [
+        "hip3LiquidatorTransfer"
+      ],
+      "tx_types": null,
+      "operation": "dex"
+    },
+    "targets": [
+      {
+        "exchange": "hyperliquid",
+        "http_method": "POST",
+        "path": "/exchange",
+        "host": null,
+        "channel": null,
+        "actions": [
+          "hip3LiquidatorTransfer"
+        ],
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-3-deployer-actions"
+  },
+  {
+    "source": {
+      "exchange": "hyperliquid",
+      "http_method": "POST",
+      "path": "/info",
+      "host": null,
+      "channel": null,
+      "actions": [
+        "outcomeMeta"
+      ],
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "hyperliquid",
+        "http_method": "POST",
+        "path": "/info",
+        "host": null,
+        "channel": null,
+        "actions": [
+          "outcomeDeployerLimits",
+          "outcomeMeta",
+          "settledOutcome"
+        ],
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/hip-4-deployer-actions#action-format"
+  },
+  {
+    "source": {
+      "exchange": "binance",
+      "http_method": "WS",
+      "path": "/account.status",
+      "host": "derivatives_trading_usds_futures",
+      "channel": "account_information",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "binance",
+        "http_method": "WS",
+        "path": "/v2/account.status",
+        "host": "derivatives_trading_usds_futures",
+        "channel": "account_information_v2",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/account#account-information"
+  },
+  {
+    "source": {
+      "exchange": "binance",
+      "http_method": "WS",
+      "path": "/account.balance",
+      "host": "derivatives_trading_usds_futures",
+      "channel": "futures_account_balance",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "binance",
+        "http_method": "WS",
+        "path": "/v2/account.balance",
+        "host": "derivatives_trading_usds_futures",
+        "channel": "futures_account_balance_v2",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/account#futures-account-balance"
+  },
+  {
+    "source": {
+      "exchange": "binance",
+      "http_method": "WS",
+      "path": "/account.position",
+      "host": "derivatives_trading_usds_futures",
+      "channel": "position_information",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "binance",
+        "http_method": "WS",
+        "path": "/v2/account.position",
+        "host": "derivatives_trading_usds_futures",
+        "channel": "position_information_v2",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-api/trade#position-information"
+  },
+  {
+    "source": {
+      "exchange": "binance",
+      "http_method": "WS",
+      "path": "/orderList.place",
+      "host": "spot",
+      "channel": "order_list_place",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "binance",
+        "http_method": "WS",
+        "path": "/orderList.place.oco",
+        "host": "spot",
+        "channel": "order_list_place_oco",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/ws-api/trade#order-list-place"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/discount-rate",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/discount-rate",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/merge-depth",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/orderbook",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/ticker",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/tickers",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/tickers",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/tickers",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/fills",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/fills",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/candles",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/candles",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/history-candles",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/history-candles",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/open-interest",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/open-interest",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/current-fund-rate",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/current-fund-rate",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/history-fund-rate",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/history-fund-rate",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/contracts",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/instruments",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/oi-limit",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/oi-limit",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/account/account",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/assets",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/account/accounts",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/assets",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/account/sub-account-assets",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/sub-unified-assets",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/account/max-open",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/max-open-available",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/account/set-leverage",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/set-leverage",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/account/set-margin",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/set-margin",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/account/set-position-mode",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/set-hold-mode",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/account/bill",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/financial-records",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/market/query-position-lever",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/position-tier",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/position/single-position",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/position/current-position",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/position/history-position",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/position/history-position",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/position/adlRank",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/position/adlRank",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/position/all-position",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/position/current-position",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/place-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/batch-place-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-batch",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/modify-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/modify-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/cancel-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/batch-cancel-orders",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-batch",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/close-positions",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/close-positions",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/order/detail",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/order-info",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/order/fills",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/fills",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/order/fill-history",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/fills",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/order/orders-pending",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/unfilled-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/order/orders-history",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/history-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/cancel-all-orders",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-symbol-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/modify-tpsl-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/modify-strategy-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/place-plan-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-strategy-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/place-pos-tpsl",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-strategy-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/place-tpsl-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-strategy-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/order/plan-sub-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/strategy-sub-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/modify-plan-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/modify-strategy-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/mix/order/cancel-plan-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-strategy-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/order/orders-plan-pending",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/unfilled-strategy-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/mix/order/orders-plan-history",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/history-strategy-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/public/symbols",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/instruments",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/market/tickers",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/tickers",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/market/orderbook",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/orderbook",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/market/merge-depth",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/orderbook",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/market/fills",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/fills",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/market/candles",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/candles",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/market/history-candles",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/market/history-candles",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/place-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/batch-orders",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-batch",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/cancel-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/batch-cancel-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-batch",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/cancel-symbol-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-symbol-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/cancel-replace-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/modify-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/batch-cancel-replace-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/batch-modify-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/trade/orderInfo",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/order-info",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/trade/unfilled-orders",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/unfilled-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/trade/history-orders",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/history-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/trade/fills",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/fills",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/place-plan-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-strategy-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/modify-plan-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/modify-strategy-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/cancel-plan-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-strategy-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/trade/batch-cancel-plan-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-strategy-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/trade/current-plan-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/unfilled-strategy-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/trade/history-plan-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/history-strategy-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/trade/plan-sub-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/strategy-sub-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/account/info",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/settings",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/account/assets",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/assets",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/account/bills",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/financial-records",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/account/subaccount-assets",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/sub-unified-assets",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/account/deduct-info",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/deduct-info",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/account/switch-deduct",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/switch-deduct",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/crossed/account/assets",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/assets",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/crossed/account/borrow",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/borrow",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/crossed/account/repay",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/repay",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/crossed/account/max-borrowable-amount",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/max-borrowable",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/crossed/account/max-transfer-out-amount",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/max-transferable",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/crossed/place-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/crossed/batch-place-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-batch",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/crossed/cancel-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/crossed/batch-cancel-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-batch",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/crossed/open-orders",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/unfilled-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/crossed/history-orders",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/history-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/crossed/fills",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/fills",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/isolated/account/assets",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/assets",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/isolated/account/borrow",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/borrow",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/isolated/account/repay",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/repay",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/isolated/account/max-borrowable-amount",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/max-borrowable",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/isolated/account/max-transfer-out-amount",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/max-transferable",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/isolated/place-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/isolated/batch-place-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/place-batch",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/isolated/cancel-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/margin/isolated/batch-cancel-order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/trade/cancel-batch",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/isolated/open-orders",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/unfilled-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/isolated/history-orders",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/history-orders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/isolated/fills",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/trade/fills",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/crossed/financial-records",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/financial-records",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/margin/isolated/financial-records",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/financial-records",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": null,
+      "path": null,
+      "host": null,
+      "channel": "candle",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": null,
+        "path": null,
+        "host": null,
+        "channel": "uta-public",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": null,
+      "path": null,
+      "host": null,
+      "channel": "trade",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": null,
+        "path": null,
+        "host": null,
+        "channel": "uta-public",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": null,
+      "path": null,
+      "host": null,
+      "channel": "orders",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": null,
+        "path": null,
+        "host": null,
+        "channel": "uta-private",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": null,
+      "path": null,
+      "host": null,
+      "channel": "positions",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": null,
+        "path": null,
+        "host": null,
+        "channel": "uta-private",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": null,
+      "path": null,
+      "host": null,
+      "channel": "orders-algo",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": null,
+        "path": null,
+        "host": null,
+        "channel": "uta-private",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": null,
+      "path": null,
+      "host": null,
+      "channel": "adl-noti",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": null,
+        "path": null,
+        "host": null,
+        "channel": "uta-private",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": null,
+      "path": null,
+      "host": null,
+      "channel": "place-order/cancel-order",
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": null,
+        "path": null,
+        "host": null,
+        "channel": "uta-trading",
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/classic/uta-api-upgrade-guide"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/account/sub-main-trans-record",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/sub-transfer-record",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#get-main-sub-account-transfer-records"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/wallet/subaccount-transfer",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/sub-transfer",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#main-sub-account-transfer"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/wallet/transfer",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/transfer",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#transfer"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/wallet/transfer-coin-info",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/transferable-coins",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#get-transferable-coins"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/wallet/deposit-address",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/deposit-address",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#get-deposit-address"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/wallet/subaccount-deposit-address",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/sub-deposit-address",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#get-sub-deposit-address"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/wallet/deposit-records",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/deposit-records",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#get-deposit-records"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/wallet/subaccount-deposit-records",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/sub-deposit-records",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#get-sub-deposit-records"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/spot/wallet/withdrawal-records",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/withdrawal-records",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#get-withdrawal-records"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/wallet/withdrawal",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/withdrawal",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#withdrawal"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/wallet/cancel-withdrawal",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/cancel-withdrawal",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#cancel-withdrawal"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/account/funding-assets",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/funding-assets",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/assets-balance#get-account-funding-assets"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/common/trade-rate",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/fee-rate",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/assets-balance#get-account-fee-rate"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/common/all-trade-rate",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/account/all-fee-rate",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/risk-position#get-all-symbol-fee-rates"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/user/create-virtual-subaccount",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/user/create-sub",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/sub-accounts#create-sub-account"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/user/create-virtual-subaccount-apikey",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/user/create-sub-api",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/sub-accounts#create-sub-account-api-key"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/user/modify-virtual-subaccount-apikey",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/user/update-sub-api",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/sub-accounts#modify-sub-account-api-key"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/user/virtual-subaccount-list",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/user/sub-list",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/sub-accounts#get-sub-account-list"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/user/virtual-subaccount-apikey-list",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/user/sub-api-list",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/sub-accounts#get-sub-account-api-keys"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/user/create-agent-subaccount",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/user/sub-account/agent-create",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/sub-accounts#create-agent-sub-account"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/spot/wallet/modify-deposit-account",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/account/deposit-account",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/account/deposit-withdrawal#set-up-deposit-account"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/earn/elite/product",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/earn/elite-product",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/earn/onchain-earn#get-elite-product"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/earn/elite/subscribe",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/earn/elite-subscribe",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/earn/onchain-earn#elite-subscribe"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/earn/elite/subscribe-result",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/earn/elite-subscribe-result",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/earn/onchain-earn#get-elite-subscribe-result"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/earn/elite/subscribe-info",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/earn/elite-subscribe-info",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/earn/onchain-earn#get-elite-subscribe-info"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "POST",
+      "path": "/api/v2/earn/elite/redeem",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "POST",
+        "path": "/api/v3/earn/elite-redeem",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/earn/onchain-earn#elite-redeem"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/earn/elite/redeem-info",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/earn/elite-redeem-info",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/earn/onchain-earn#get-redeem-info"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/earn/elite/assets",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/earn/elite-assets",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/earn/onchain-earn#get-elite-assets"
+  },
+  {
+    "source": {
+      "exchange": "bitget",
+      "http_method": "GET",
+      "path": "/api/v2/earn/elite/records",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bitget",
+        "http_method": "GET",
+        "path": "/api/v3/earn/elite-records",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://www.bitget.com/docs/catalog/earn/onchain-earn#get-elite-records"
+  },
+  {
+    "source": {
+      "exchange": "bingx",
+      "http_method": "POST",
+      "path": "/openApi/cswap/v1/trade/order",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bingx",
+        "http_method": "POST",
+        "path": "/openApi/cswap/v2/trade/order",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://bingx-api.github.io/docs-v3/"
+  },
+  {
+    "source": {
+      "exchange": "bingx",
+      "http_method": "POST",
+      "path": "/openApi/cswap/v1/trade/allOpenOrders",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "bingx",
+        "http_method": "DELETE",
+        "path": "/openApi/cswap/v1/trade/allOpenOrders",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://bingx-api.github.io/docs-v3/"
+  },
+  {
+    "source": {
+      "exchange": "kraken",
+      "http_method": "POST",
+      "path": "/0/private/ListCustodyVaults",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "kraken",
+        "http_method": "GET",
+        "path": "/v0/insto/custody/vaults",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://docs.kraken.com/institutional/api-reference/custody-rest"
+  },
+  {
+    "source": {
+      "exchange": "kraken",
+      "http_method": "POST",
+      "path": "/0/private/GetCustodyVault",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "kraken",
+        "http_method": "GET",
+        "path": "/v0/insto/custody/vaults/{vault_id}",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://docs.kraken.com/institutional/api-reference/custody-rest"
+  },
+  {
+    "source": {
+      "exchange": "kraken",
+      "http_method": "POST",
+      "path": "/0/private/GetCustodyBalance",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "kraken",
+        "http_method": "GET",
+        "path": "/v0/insto/custody/vaults/{vault_id}/balances",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      },
+      {
+        "exchange": "kraken",
+        "http_method": "GET",
+        "path": "/v0/insto/custody/vaults/{vault_id}/assets/balances",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://docs.kraken.com/institutional/api-reference/custody-rest"
+  },
+  {
+    "source": {
+      "exchange": "kraken",
+      "http_method": "POST",
+      "path": "/0/private/ListCustodyTransactions",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "kraken",
+        "http_method": "GET",
+        "path": "/v0/insto/custody/vaults/{vault_id}/transactions",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://docs.kraken.com/institutional/api-reference/custody-rest"
+  },
+  {
+    "source": {
+      "exchange": "kraken",
+      "http_method": "POST",
+      "path": "/0/private/GetCustodyTransaction",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "kraken",
+        "http_method": "GET",
+        "path": "/v0/insto/custody/vaults/{vault_id}/transactions/{transaction_id}",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://docs.kraken.com/institutional/api-reference/custody-rest"
+  },
+  {
+    "source": {
+      "exchange": "kraken",
+      "http_method": "POST",
+      "path": "/0/private/ListCustodyTasks",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "kraken",
+        "http_method": "GET",
+        "path": "/v0/insto/custody/tasks",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://docs.kraken.com/institutional/api-reference/custody-rest"
+  },
+  {
+    "source": {
+      "exchange": "kraken",
+      "http_method": "POST",
+      "path": "/0/private/GetCustodyTask",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "kraken",
+        "http_method": "GET",
+        "path": "/v0/insto/custody/tasks/{task_id}",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://docs.kraken.com/institutional/api-reference/custody-rest"
+  },
+  {
+    "source": {
+      "exchange": "kraken",
+      "http_method": "POST",
+      "path": "/0/private/ListCustodyActivities",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "kraken",
+        "http_method": "GET",
+        "path": "/v0/insto/custody/tasks/activities",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://docs.kraken.com/institutional/api-reference/custody-rest"
+  },
+  {
+    "source": {
+      "exchange": "kraken",
+      "http_method": "POST",
+      "path": "/0/private/GetCustodyActivity",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "kraken",
+        "http_method": "GET",
+        "path": "/v0/insto/custody/tasks/activities/{activity_id}",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://docs.kraken.com/institutional/api-reference/custody-rest"
+  },
+  {
+    "source": {
+      "exchange": "kraken",
+      "http_method": "POST",
+      "path": "/0/private/RequestCustodyTransferToSpot",
+      "host": null,
+      "channel": null,
+      "actions": null,
+      "tx_types": null,
+      "operation": null
+    },
+    "targets": [
+      {
+        "exchange": "kraken",
+        "http_method": "POST",
+        "path": "/v0/insto/custody/tasks",
+        "host": null,
+        "channel": null,
+        "actions": null,
+        "tx_types": null,
+        "operation": null
+      }
+    ],
+    "official_source": "https://docs.kraken.com/institutional/api-reference/custody-rest"
+  }
+]

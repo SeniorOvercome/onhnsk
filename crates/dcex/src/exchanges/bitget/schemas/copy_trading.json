@@ -1,0 +1,1171 @@
+[
+  {
+    "name": "copy_trading_follower_create_copy",
+    "method": "POST",
+    "path": "/api/v3/copy/futures/follower-settings",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "accountType",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "type",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "amount",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "tradingPairList",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "marginPerOrder",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "autoCopy",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "leverage",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "maxEntrySlippage",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "maxMarginRatio",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "maxPostionValue",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#create-copy",
+    "summary": "Create Copy",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "marginPerOrder": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "margin_per_order": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "maxMarginRatio": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "maxPostionValue": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "max_margin_ratio": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "max_postion_value": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "leverage": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "max_entry_slippage": {
+          "type": "string",
+          "format": "decimal"
+        }
+      }
+    }
+  },
+  {
+    "name": "copy_trading_follower_modify_settings",
+    "method": "POST",
+    "path": "/api/v3/copy/futures/modify-follower-settings",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "tradingPairList",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "marginPerOrder",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "autoCopy",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "leverage",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "maxEntrySlippage",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "maxMarginRatio",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "maxPostionValue",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#modify-follower-settings",
+    "summary": "Modify Follower Settings",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "marginPerOrder": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "margin_per_order": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "maxMarginRatio": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "maxPostionValue": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "max_margin_ratio": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "max_postion_value": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "leverage": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "max_entry_slippage": {
+          "type": "string",
+          "format": "decimal"
+        }
+      }
+    }
+  },
+  {
+    "name": "copy_trading_follower_unfollow",
+    "method": "POST",
+    "path": "/api/v3/copy/futures/unfollow",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "closeType",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#unfollow",
+    "summary": "Unfollow"
+  },
+  {
+    "name": "copy_trading_follower_get_copy_settings",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/copy-settings",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#get-copy-settings",
+    "summary": "Get Copy Settings"
+  },
+  {
+    "name": "copy_trading_follower_get_copy_max_transferable",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/copy-max-transferable",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "coin",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#get-copy-max-transferable",
+    "summary": "Get Copy Max Transferable",
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "copy_trading_follower_copy_transfer",
+    "method": "POST",
+    "path": "/api/v3/copy/futures/copy-transfer",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "type",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "inAccountType",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "coin",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "amount",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#copy-transfer",
+    "summary": "Copy Transfer",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string",
+          "format": "decimal",
+          "x-positive": true
+        }
+      }
+    }
+  },
+  {
+    "name": "copy_trading_follower_get_copy_transfer_record",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/copy-transfer-record",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "limit",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "cursor",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#get-copy-transfer-record",
+    "summary": "Get Copy Transfer Record",
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "copy_trading_follower_get_current_copy",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/current-copy",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#get-current-copy",
+    "summary": "Get Current Copy"
+  },
+  {
+    "name": "copy_trading_follower_get_copy_profit_details",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/copy-profit-details",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "startTime",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "endTime",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "limit",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "cursor",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#get-copy-profit-details",
+    "summary": "Get Copy Profit Details"
+  },
+  {
+    "name": "copy_trading_follower_close_positions",
+    "method": "POST",
+    "path": "/api/v3/copy/futures/close-positions",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "symbol",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "qty",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "holdSide",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#close-positions",
+    "summary": "Close Positions",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "qty": {
+          "type": "string",
+          "format": "decimal",
+          "x-positive": true
+        }
+      }
+    }
+  },
+  {
+    "name": "copy_trading_follower_close_all",
+    "method": "POST",
+    "path": "/api/v3/copy/futures/close-all",
+    "public": false,
+    "confirm": true,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#close-all",
+    "summary": "Close All"
+  },
+  {
+    "name": "copy_trading_follower_get_current_positions",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/current-positions",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "symbol",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "posSide",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#get-current-positions",
+    "summary": "Get Current Positions"
+  },
+  {
+    "name": "copy_trading_follower_place_tpsl",
+    "method": "POST",
+    "path": "/api/v3/copy/futures/place-tpsl",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "positionId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "tpTriggerBy",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "slTriggerBy",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "takeProfit",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "stopLoss",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#place-tpsl",
+    "summary": "Place TPSL",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "stopLoss": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "stop_loss": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "takeProfit": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "take_profit": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "tp_trigger_by": {
+          "type": "string",
+          "description": "copy_trading_follower_place_tpsl/tp_trigger_by: selects the documented mode, unit, or reference used by this operation."
+        },
+        "sl_trigger_by": {
+          "type": "string",
+          "description": "copy_trading_follower_place_tpsl/sl_trigger_by: selects the documented mode, unit, or reference used by this operation."
+        }
+      }
+    }
+  },
+  {
+    "name": "copy_trading_follower_modify_tpsl",
+    "method": "POST",
+    "path": "/api/v3/copy/futures/modify-tpsl",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "strategyId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "tpTriggerBy",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "slTriggerBy",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "takeProfit",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "stopLoss",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#modify-tpsl",
+    "summary": "Modify TPSL",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "stopLoss": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "stop_loss": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "takeProfit": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "take_profit": {
+          "type": "string",
+          "format": "decimal"
+        },
+        "strategy_id": {
+          "type": "string",
+          "description": "copy_trading_follower_modify_tpsl/strategy_id: identifies a strategy rather than specifying its investment."
+        },
+        "tp_trigger_by": {
+          "type": "string",
+          "description": "copy_trading_follower_modify_tpsl/tp_trigger_by: selects the documented mode, unit, or reference used by this operation."
+        },
+        "sl_trigger_by": {
+          "type": "string",
+          "description": "copy_trading_follower_modify_tpsl/sl_trigger_by: selects the documented mode, unit, or reference used by this operation."
+        }
+      }
+    }
+  },
+  {
+    "name": "copy_trading_follower_cancel_tpsl",
+    "method": "POST",
+    "path": "/api/v3/copy/futures/cancel-tpsl",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "strategyId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#cancel-tpsl",
+    "summary": "Cancel TPSL",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "strategy_id": {
+          "type": "string",
+          "description": "copy_trading_follower_cancel_tpsl/strategy_id: identifies a strategy rather than specifying its investment."
+        }
+      }
+    }
+  },
+  {
+    "name": "copy_trading_follower_get_current_tpsl_orders",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/current-tpsl-orders",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#get-current-tpsl-orders",
+    "summary": "Get Current TPSL Orders",
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "copy_trading_follower_get_tpsl_order_history",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/tpsl-order-history",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "projectId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "startTime",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "endTime",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "limit",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "cursor",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/follower#get-tpsl-order-history",
+    "summary": "Get TPSL Order History",
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "copy_trading_public_private_get_position_summary",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/position-summary",
+    "public": false,
+    "confirm": false,
+    "fields": [],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/public-private#get-position-summary",
+    "summary": "Get Position Summary"
+  },
+  {
+    "name": "copy_trading_public_private_get_trading_pairs",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/trading-pairs",
+    "public": false,
+    "confirm": false,
+    "fields": [],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/public-private#get-trading-pairs",
+    "summary": "Get Trading Pairs"
+  },
+  {
+    "name": "copy_trading_public_private_get_max_transferable",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/max-transferable",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "coin",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/public-private#get-max-transferable",
+    "summary": "Get Max Transferable",
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "copy_trading_public_private_transfer",
+    "method": "POST",
+    "path": "/api/v3/copy/futures/transfer",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "type",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "inAccountType",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "coin",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "amount",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/public-private#transfer",
+    "summary": "Transfer",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string",
+          "format": "decimal",
+          "x-positive": true
+        }
+      }
+    }
+  },
+  {
+    "name": "copy_trading_public_private_get_transfer_record",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/transfer-record",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "startTime",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "endTime",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "limit",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "cursor",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/public-private#get-transfer-record",
+    "summary": "Get Transfer Record",
+    "input_schema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "copy_trading_public_private_get_current_followers",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/current-follower",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "limit",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "cursor",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/public-private#get-current-followers",
+    "summary": "Get Current Followers"
+  },
+  {
+    "name": "copy_trading_public_private_get_history_followers",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/history-follower",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "limit",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "cursor",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/public-private#get-history-followers",
+    "summary": "Get History Followers"
+  },
+  {
+    "name": "copy_trading_public_private_get_profit_summary",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/profit-summary",
+    "public": false,
+    "confirm": false,
+    "fields": [],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/public-private#get-profit-summary",
+    "summary": "Get Profit Summary"
+  },
+  {
+    "name": "copy_trading_public_private_get_profit_details",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/profit-details",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "startTime",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "endTime",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "limit",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      },
+      {
+        "wire": "cursor",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/public-private#get-profit-details",
+    "summary": "Get Profit Details"
+  },
+  {
+    "name": "copy_trading_public_private_get_portfolio_overview",
+    "method": "GET",
+    "path": "/api/v3/copy/futures/portfolio-overview",
+    "public": false,
+    "confirm": false,
+    "fields": [
+      {
+        "wire": "period",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "location": "query"
+      }
+    ],
+    "source": "https://www.bitget.com/docs/catalog/copy-trading/public-private#get-portfolio-overview",
+    "summary": "Get Portfolio Overview"
+  }
+]
